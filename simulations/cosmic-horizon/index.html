@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <title>Expanding Universe &amp; Cosmic Horizons | Modern Padarth Vijnanam</title>
+  <title>Why Some Light Can Never Reach Earth | Modern Padarth Vijnanam</title>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Simulate the expanding universe from the Big Bang, change Dark Energy and Hubble expansion, and watch why light from distant galaxies can never reach Earth." />
-  <meta name="keywords" content="observable universe, cosmic event horizon, Big Bang simulation, Hubble sphere, dark energy, Davis Lineweaver, Friedmann equation" />
+  <meta name="description" content="Watch light swim against expanding space like a runner on a stretching treadmill, and see why a 13.8-billion-year-old universe is 46.5 billion light-years wide." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,8 +26,8 @@
     <p class="brand">Modern Padarth Vijnanam</p>
     <h1>Why Some Light Can Never Reach Earth</h1>
     <p class="lede">
-      The universe is 13.8 billion years old, yet the observable universe is 46.5 billion light-years in radius.
-      Simulate expansion from the Big Bang, adjust Dark Energy and expansion speed, and fire a photon toward Earth to see if it makes it home.
+      Picture a photon swimming toward Earth on a giant stretching treadmill of space.
+      If the treadmill stretches faster than light can swim, the photon gets swept away forever.
     </p>
   </header>
 
@@ -37,146 +36,124 @@
       <div class="idea-row">
         <article class="idea-card">
           <span class="idea-label is-myth">What People Usually Think</span>
-          <h3>"13.8 billion years old = 13.8 billion light-year radius"</h3>
+          <h3>"13.8 billion years old = 13.8 billion light-year limit"</h3>
           <p>
-            Most people assume light can only reach us from 13.8 billion light-years away, and that nothing in the universe
-            can ever move away from Earth faster than the speed of light.
+            It feels obvious that if the universe is 13.8 billion years old, the farthest thing we can see must be
+            13.8 billion light-years away, and nothing can move away faster than light.
           </p>
         </article>
         <article class="idea-card">
           <span class="idea-label is-real">What Actually Happens</span>
-          <h3>Space itself stretches while light is on the way</h3>
+          <h3>Space stretches like a treadmill while light travels</h3>
           <p>
-            Galaxies don't fly <em>through</em> space faster than light, but space between them expands.
-            That stretches the observable radius to ~46.5 billion light-years, and Dark Energy creates a <strong>point of no return</strong> (~16.5 Gly today) beyond which newly emitted light can never reach Earth.
+            Space itself expands behind and in front of traveling light. That stretches our observable radius to
+            <strong>46.5 billion light-years</strong>, and Dark Energy creates a <strong>Point of No Return (~16.5 Gly)</strong>
+            beyond which new light can never reach Earth.
           </p>
         </article>
       </div>
     </section>
 
-    <section class="lab" aria-label="Interactive Big Bang and Cosmic Horizon simulator">
+    <section class="lab" aria-label="Interactive expanding universe simulator">
+      <div class="mode-bar" role="tablist" aria-label="Choose view">
+        <button type="button" class="mode-btn is-active" data-mode="treadmill" role="tab" aria-selected="true">
+          1. Can Light Reach Earth? (The Space Treadmill)
+        </button>
+        <button type="button" class="mode-btn" data-mode="bigbang" role="tab" aria-selected="false">
+          2. Big Bang: Why 13.8 Gyr = 46.5 Gly
+        </button>
+      </div>
+
       <div class="canvas-wrap">
-        <canvas id="ch-canvas" aria-label="Expanding universe and photon journey simulation"></canvas>
+        <canvas id="ch-canvas" aria-label="Expanding space treadmill simulation"></canvas>
       </div>
 
       <div class="live-narrator" id="ch-narrator" role="status" aria-live="polite">
-        <strong>Real Universe (Planck 2018):</strong> Pick a galaxy distance below and click <em>Launch Photon Toward Earth</em>.
-        Try 15.5 Gly (receding faster than light, yet the photon still makes it!) vs. 22 Gly (past the Event Horizon, swept away forever).
+        <strong>Try it:</strong> Pick a galaxy distance below and click <em>Launch Photon</em>. Watch the tug-of-war between light swimming left and space stretching right.
       </div>
 
-      <div class="controls-grid">
-        <div class="control-card">
-          <div class="control-head">
-            <label for="h0-slider">Expansion Rate Today (\(H_0\))</label>
-            <output id="h0-out" for="h0-slider">67.4 km/s/Mpc</output>
-          </div>
-          <input type="range" id="h0-slider" min="35" max="110" step="0.5" value="67.4" />
-          <div class="slider-ends">
-            <span>35 (Slow expansion)</span>
-            <span>110 (Rapid expansion)</span>
-          </div>
-
-          <div class="control-head" style="margin-top: 1rem;">
-            <label for="lambda-slider">Dark Energy (\(\Omega_\Lambda\))</label>
-            <output id="lambda-out" for="lambda-slider">0.685 (Real Universe)</output>
-          </div>
-          <input type="range" id="lambda-slider" min="0" max="92" step="1" value="68.5" />
-          <div class="slider-ends">
-            <span>0.00 (No Dark Energy: no horizon!)</span>
-            <span>0.92 (Extreme acceleration)</span>
+      <!-- TAB 1 CONTROLS: Simple, focused -->
+      <div id="panel-treadmill" class="control-card" style="margin-top:1rem;">
+        <div class="controls-two">
+          <div>
+            <div class="control-head">
+              <label for="dist-slider">Starting Galaxy Distance</label>
+              <output id="dist-out" for="dist-slider">15.5 Gly</output>
+            </div>
+            <input type="range" id="dist-slider" min="6" max="30" step="0.5" value="15.5" />
+            <div class="preset-row">
+              <button type="button" class="pill-btn" data-dist="10">Nearby (10 Gly)</button>
+              <button type="button" class="pill-btn is-active" data-dist="15.5">Edge Case (15.5 Gly)</button>
+              <button type="button" class="pill-btn" data-dist="24">Too Far (24 Gly)</button>
+            </div>
           </div>
 
-          <div class="preset-row">
-            <button type="button" class="pill-btn is-active" data-cosmo="real">Real Universe (Planck)</button>
-            <button type="button" class="pill-btn" data-cosmo="matter">No Dark Energy (\(\Omega_\Lambda=0\))</button>
-            <button type="button" class="pill-btn" data-cosmo="extreme">Runaway Dark Energy</button>
+          <div>
+            <div class="control-head">
+              <label for="lambda-slider">Dark Energy (\(\Omega_\Lambda\))</label>
+              <output id="lambda-out" for="lambda-slider">0.685 (Real Universe)</output>
+            </div>
+            <input type="range" id="lambda-slider" min="0" max="90" step="1" value="68.5" />
+            <div class="preset-row">
+              <button type="button" class="pill-btn" data-lambda="0">Off (0.00)</button>
+              <button type="button" class="pill-btn is-active" data-lambda="68.5">Real (0.685)</button>
+              <button type="button" class="pill-btn" data-lambda="88">Strong (0.88)</button>
+            </div>
           </div>
         </div>
 
-        <div class="control-card">
-          <div class="control-head">
-            <label for="dist-slider">Galaxy Distance Today (for Photon Test)</label>
-            <output id="dist-out" for="dist-slider">15.5 Gly</output>
-          </div>
-          <input type="range" id="dist-slider" min="4" max="38" step="0.5" value="15.5" />
-          <div class="slider-ends">
-            <span>4 Gly (Nearby)</span>
-            <span>38 Gly (Deep space)</span>
-          </div>
+        <div class="action-buttons" style="margin-top: 1.1rem;">
+          <button type="button" class="act-btn is-primary" id="btn-launch-photon">Launch Photon Toward Earth</button>
+        </div>
+      </div>
 
-          <div class="preset-row" style="margin-top: 0.75rem;">
-            <button type="button" class="pill-btn" data-dist="10">10 Gly (Inside Hubble)</button>
-            <button type="button" class="pill-btn is-active" data-dist="15.5">15.5 Gly (Faster than c, still reaches!)</button>
-            <button type="button" class="pill-btn" data-dist="24">24 Gly (Never reaches Earth)</button>
-          </div>
-
-          <div class="action-buttons" style="margin-top: 1rem;">
-            <button type="button" class="act-btn is-primary" id="btn-launch-photon">Launch Photon Toward Earth</button>
-            <button type="button" class="act-btn" id="btn-big-bang">Replay From Big Bang</button>
-          </div>
+      <!-- TAB 2 CONTROLS: Big Bang Replay -->
+      <div id="panel-bigbang" class="control-card is-hidden" style="margin-top:1rem;">
+        <div class="control-head">
+          <span style="font-weight:600;">Watch one photon travel from the early universe to Earth today (13.8 billion years)</span>
+        </div>
+        <p style="margin:0 0 0.9rem;color:var(--muted);font-size:0.93rem;">
+          Notice how the starting galaxy sits very close to Earth right after the Big Bang, then gets carried out to <strong>46.5 billion light-years</strong> while the photon is still in flight!
+        </p>
+        <div class="action-buttons">
+          <button type="button" class="act-btn is-primary" id="btn-replay-bb">Replay From Big Bang (t = 0)</button>
         </div>
       </div>
 
       <div class="readouts" aria-live="polite">
         <div class="stat">
-          <span class="stat-label">Age of Universe (\(t_0\))</span>
+          <span class="stat-label">Universe Age</span>
           <span class="stat-value" id="stat-age">13.8 Gyr</span>
         </div>
         <div class="stat">
-          <span class="stat-label">Observable Radius (Particle Horizon)</span>
+          <span class="stat-label">Observable Radius Today</span>
           <span class="stat-value" id="stat-obs">46.3 Gly</span>
         </div>
         <div class="stat">
-          <span class="stat-label">Hubble Sphere (\(v = c\))</span>
-          <span class="stat-value" id="stat-hubble">14.5 Gly</span>
-        </div>
-        <div class="stat">
-          <span class="stat-label">Cosmic Event Horizon (Point of No Return)</span>
+          <span class="stat-label">Point of No Return (Event Horizon)</span>
           <span class="stat-value" id="stat-event">16.5 Gly</span>
         </div>
       </div>
     </section>
 
     <section class="learn">
-      <h2>What is actually happening?</h2>
+      <h2>The simple picture</h2>
 
       <article>
-        <h3>1. Why the observable universe is 46.5 billion light-years wide, not 13.8</h3>
+        <h3>1. Think of an ant on a stretching rubber band</h3>
         <p>
-          Picture an ant walking across a rubber band toward you. Even if the ant only walks 13.8 centimeters in total,
-          if the rubber band keeps stretching behind the ant while it walks, its starting mark ends up much farther than 13.8 centimeters away.
-        </p>
-        <p style="margin-top:0.65rem;">
-          The same thing happened to the oldest light reaching Earth since the Big Bang. That light traveled for 13.8 billion years,
-          but space kept stretching the whole time. Today, the matter that emitted that light sits about <strong>46.5 billion light-years away</strong>
-          (computed from the Friedmann integral \(D_{\text{obs}} = c \int_0^1 \frac{da}{a^2 H(a)}\)).
+          Suppose an ant walks toward you at 1 cm per second on a rubber band. If the rubber band stretches behind the ant while it walks,
+          the ant's starting mark ends up much farther away than the distance the ant actually walked.
+          That is why light that traveled for 13.8 billion years started from matter that is now <strong>46.5 billion light-years away</strong>.
         </p>
       </article>
 
       <article>
-        <h3>2. Why light from a galaxy receding faster than \(c\) can STILL reach Earth</h3>
+        <h3>2. Why Dark Energy creates a Point of No Return</h3>
         <p>
-          Special Relativity forbids moving <em>through</em> space faster than light, but General Relativity allows space itself to expand at any rate.
-          Beyond the <strong>Hubble Sphere</strong> (~14.5 Gly today), galaxies recede from us faster than \(c\).
-        </p>
-        <p style="margin-top:0.65rem;">
-          Here is the surprise Davis and Lineweaver highlighted in 2004: try launching a photon from <strong>15.5 Gly</strong> above!
-          At first, space expands faster than light can swim, so the photon actually gets dragged <em>backward</em> away from Earth.
-          But because the expansion rate \(H(t)\) drops as matter thins out, the Hubble sphere grows outward, overtakes the photon,
-          and once the photon is inside the Hubble sphere, it finally turns around and reaches Earth!
-        </p>
-      </article>
-
-      <article>
-        <h3>3. Why Dark Energy creates a permanent point of no return</h3>
-        <p>
-          If Dark Energy were zero (\(\Omega_\Lambda = 0\)), gravity would keep slowing expansion down forever, and light from <em>every</em> galaxy would eventually reach Earth.
-          Try setting the Dark Energy slider to <strong>0.00</strong> above and watch the Event Horizon disappear!
-        </p>
-        <p style="margin-top:0.65rem;">
-          In our real universe (\(\Omega_\Lambda \approx 0.685\)), Dark Energy drives accelerating expansion. That creates a <strong>Cosmic Event Horizon</strong>
-          around <strong>16.5 billion light-years</strong> away today (\(D_{\text{event}} = c \int_1^\infty \frac{da}{a^2 H(a)}\)).
-          Any photon emitted today from beyond 16.5 Gly is swept away by expanding space faster than it can ever close the gap. It will never reach Earth.
+          Without Dark Energy (\(\Omega_\Lambda = 0\)), gravity keeps slowing the treadmill down, so light from <em>any</em> distance eventually reaches Earth.
+          With Dark Energy (\(\Omega_\Lambda = 0.685\)), the treadmill accelerates. Any photon emitted today beyond <strong>16.5 billion light-years</strong>
+          cannot swim fast enough to overcome the stretch. It gets carried away forever.
         </p>
       </article>
     </section>
@@ -190,14 +167,14 @@
         </li>
         <li>
           <strong>Planck Collaboration (2020):</strong>
-          <em>"Planck 2018 results. VI. Cosmological parameters,"</em> Astronomy &amp; Astrophysics 641, A6 (\(H_0 = 67.4 \pm 0.5\text{ km/s/Mpc}\), \(\Omega_m = 0.315 \pm 0.007\), \(\Omega_\Lambda = 0.685\)).
+          <em>"Planck 2018 results. VI. Cosmological parameters,"</em> Astronomy &amp; Astrophysics 641, A6 (\(H_0 = 67.4\text{ km/s/Mpc}\), \(\Omega_m = 0.315\), \(\Omega_\Lambda = 0.685\)).
         </li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Expanding Universe &amp; Cosmic Horizons &middot; <a href="../../index.html">Modern Padarth Vijnanam</a></p>
+    <p>Why Some Light Can Never Reach Earth &middot; <a href="../../index.html">Modern Padarth Vijnanam</a></p>
   </footer>
 </body>
 </html>
