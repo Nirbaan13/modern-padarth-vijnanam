@@ -57,10 +57,13 @@
     <section class="lab" aria-label="Interactive entanglement and Bell test lab">
       <div class="mode-bar" role="tablist" aria-label="Choose experiment">
         <button type="button" class="mode-btn is-active" data-mode="ftl" role="tab" aria-selected="true">
-          1. Try to Text Mars (No-Signaling Test)
+          1. Try to Text Mars (No-Signaling)
         </button>
         <button type="button" class="mode-btn" data-mode="bell" role="tab" aria-selected="false">
-          2. Beat Classical Physics (CHSH Bell Test)
+          2. Beat Classical Physics (Bell Test)
+        </button>
+        <button type="button" class="mode-btn" data-mode="qkd" role="tab" aria-selected="false">
+          3. Real Quantum Comm (Catch a Spy)
         </button>
       </div>
 
@@ -69,8 +72,8 @@
       </div>
 
       <div class="live-narrator" id="ent-narrator" role="status" aria-live="polite">
-        <strong>Step 1:</strong> Click "Try sending YES (0&deg;)", "Try sending NO (90&deg;)", or turn Alice OFF.
-        Watch Bob's Mars bar on the right: it stays stuck at ~50/50 random noise. Bob has no clue what Alice clicked!
+        <strong>Step 1:</strong> Click "Send YES (0&deg;)", "Send NO (90&deg;)", or "Flip Alice's Particle".
+        Watch Bob's Mars bar on the right: it stays stuck at ~50/50 random noise. Bob has no clue what Alice did!
       </div>
 
       <!-- MODE 1 CONTROLS: FTL Challenge -->
@@ -85,6 +88,7 @@
             <div class="preset-row">
               <button type="button" class="pill-btn is-active" data-alice-preset="0">Send "YES" (0&deg;)</button>
               <button type="button" class="pill-btn" data-alice-preset="90">Send "NO" (90&deg;)</button>
+              <button type="button" class="pill-btn" id="btn-alice-flip">Flip Alice's Particle: OFF</button>
               <button type="button" class="pill-btn is-active" id="btn-alice-toggle">Alice Measuring: ON</button>
             </div>
           </div>
@@ -173,45 +177,87 @@
           </div>
         </div>
       </div>
+
+      <!-- MODE 3 CONTROLS: Real Quantum Communication (Ekert E91 QKD) -->
+      <div id="controls-qkd" class="is-hidden">
+        <div class="control-card">
+          <div class="control-head">
+            <span class="control-title">How Real Quantum Communication Uses Entanglement (Ekert 1991)</span>
+            <span class="control-sub">Entangled pairs + normal light-speed check = unhackable spy alarm</span>
+          </div>
+          <div class="action-bar" style="margin-top:0.65rem;">
+            <div class="segmented" role="group" aria-label="Eavesdropper toggle">
+              <button type="button" class="seg-btn is-active" data-eve="off">Hacker (Eve): OFF</button>
+              <button type="button" class="seg-btn" data-eve="on">Hacker (Eve): Tapping Line</button>
+            </div>
+            <div class="action-buttons">
+              <button type="button" class="act-btn is-primary" id="btn-run-qkd">Generate Key + Check Bell Score</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="readouts" aria-live="polite">
+          <div class="stat">
+            <span class="stat-label">Sample Bell Score \(S\)</span>
+            <span class="stat-value" id="qkd-s">2.83</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Shared Secret Key (first 12 bits)</span>
+            <span class="stat-value" id="qkd-key">101100101001</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Channel Security Status</span>
+            <span class="stat-value" id="qkd-status">SECURE (No Spy)</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="learn">
       <h2>How it actually works</h2>
 
       <article>
-        <h3>1. Why Alice can't force a message onto Bob's screen</h3>
+        <h3>1. Does flipping Particle A flip Particle B? No!</h3>
         <p>
-          In an entangled spin singlet state \(|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)\),
-          Alice does not get to pick whether her particle comes out \(\uparrow\) or \(\downarrow\). Her own measurement is pure 50/50 chance.
+          This is the biggest myth about entanglement. If Alice grabs her particle on Earth and physically flips it with a magnet,
+          <strong>Bob's particle on Mars does not flip</strong>. Try clicking <em>Flip Alice's Particle</em> in Tab 1 above to see it happen.
+          Flipping Alice's particle only changes the hidden relationship between them (from "always opposite" to "always matching"),
+          while Bob's screen on Mars stays pure 50/50 random coin flips.
         </p>
         <p style="margin-top:0.65rem;">
-          What if Alice tries to sneak a message across by rotating her detector to a different angle \(a\)?
-          Add up Bob's total chance of seeing \(\uparrow\) at his angle \(b\), covering both things Alice could have gotten:
+          Why? Because Alice does not get to choose whether her own measurement comes out \(\uparrow\) or \(\downarrow\).
+          And if she tries rotating her detector to angle \(a\), Bob's total probability of seeing \(\uparrow\) at angle \(b\) is:
           $$ P(B = \uparrow \mid a, b) = \frac{1 - \cos(a - b)}{4} + \frac{1 + \cos(a - b)}{4} = \frac{1}{2} $$
-          The angle terms cancel out completely. In quantum mechanics, Bob's local state is always \(\rho_B = \tfrac{1}{2}I\),
-          no matter what Alice does on Earth. That is the <strong>No-Communication Theorem</strong> (Eberhard 1978; Ghirardi, Rimini, and Weber 1980).
+          The angle terms cancel out completely. Bob's local state is always \(\rho_B = \tfrac{1}{2}I\), no matter what Alice does.
+          That is the <strong>No-Communication Theorem</strong> (Eberhard 1978; Ghirardi, Rimini, and Weber 1980).
         </p>
       </article>
 
       <article>
-        <h3>2. Why it still isn't just "a pair of gloves in two boxes"</h3>
+        <h3>2. Then how does real "Quantum Communication" actually work?</h3>
         <p>
-          If Alice and Bob only ever saw opposite results at the same angle, there would be a boring explanation:
-          maybe each pair simply left the source with pre-set instructions, like putting a left glove in Alice's box and a right glove in Bob's box.
+          Real quantum communication <strong>never</strong> goes faster than light. Every real protocol uses <strong>both</strong> entangled particles
+          and a normal light-speed channel (radio, fiber-optic laser, or internet). Entanglement gives you two real superpowers that normal radio alone cannot do:
         </p>
         <p style="margin-top:0.65rem;">
-          In 1964, John Bell proved that <strong>any</strong> local pre-packed instruction list must obey the CHSH limit:
-          $$ S = |E(a_1, b_1) - E(a_1, b_2) + E(a_2, b_1) + E(a_2, b_2)| \le 2 $$
-          Real entangled particles follow \(E(a, b) = -\cos(a - b)\) and reach \(S = 2\sqrt{2} \approx 2.828\), smashing past 2.0.
-          Nature really does produce correlations stronger than any classical hidden recipe, yet still refuses to let anyone send a faster-than-light text.
+          <strong>(a) Unhackable Spy Detection (Ekert 1991, Tab 3 above):</strong> Alice and Bob share entangled pairs to build a secret encryption key,
+          then compare a small sample over normal internet to check the Bell score \(S\). If a hacker (Eve) secretly measures particles on the line,
+          her physical measurement breaks the entanglement (just like the slit sensor in the Double-Slit lab!), dropping \(S\) below \(2.00\) and instantly tripping the alarm.
+        </p>
+        <p style="margin-top:0.65rem;">
+          <strong>(b) Quantum Teleportation (Bennett et al. 1993):</strong> Alice can transfer an unknown quantum state to Bob without mailing the particle,
+          by measuring it together with her entangled partner and then sending <strong>2 normal bits at light speed</strong> telling Bob how to rotate his particle.
+          Without those 2 normal light-speed bits, Bob's particle is still useless 50/50 static.
         </p>
       </article>
 
       <article>
-        <h3>3. Why Einstein's speed limit stays safe</h3>
+        <h3>3. Why it still isn't just "a pair of gloves in two boxes"</h3>
         <p>
-          Because Bob's screen looks like identical 50/50 coin flips either way, zero usable information travels faster than light.
-          To even notice that their results beat Bell's limit, Alice and Bob have to compare their notebooks using a normal radio signal or spacecraft moving at or below \(c\).
+          If Alice and Bob only saw opposite results at the same angle, each pair could simply carry pre-set instructions, like putting a left glove in Alice's box and a right glove in Bob's box.
+          In 1964, John Bell proved that <strong>any</strong> local pre-packed instruction list must obey:
+          $$ S = |E(a_1, b_1) - E(a_1, b_2) + E(a_2, b_1) + E(a_2, b_2)| \le 2 $$
+          Real entangled particles follow \(E(a, b) = -\cos(a - b)\) and reach \(S = 2\sqrt{2} \approx 2.828\), smashing past 2.0 while still respecting Einstein's speed limit \(c\).
         </p>
       </article>
     </section>
@@ -238,6 +284,14 @@
         <li>
           <strong>A. Aspect, J. Dalibard, and G. Roger (1982):</strong>
           <em>"Experimental Test of Bell's Inequalities Using Time-Varying Analyzers,"</em> Physical Review Letters 49, 1804-1807. Switched detector angles mid-flight faster than light could cross between them and violated Bell's inequality by 5 standard deviations.
+        </li>
+        <li>
+          <strong>A. K. Ekert (1991):</strong>
+          <em>"Quantum cryptography based on Bell's theorem,"</em> Physical Review Letters 67, 661-663 (the E91 protocol shown in Tab 3).
+        </li>
+        <li>
+          <strong>C. H. Bennett et al. (1993):</strong>
+          <em>"Teleporting an unknown quantum state via dual classical and Einstein-Podolsky-Rosen channels,"</em> Physical Review Letters 70, 1895-1899.
         </li>
         <li>
           <strong>B. Hensen et al. (2015):</strong>

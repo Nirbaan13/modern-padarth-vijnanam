@@ -104,6 +104,47 @@ section h2 {
   text-align: center;
 }
 
+.idea-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.1rem;
+}
+
+.idea-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.35rem 1.45rem;
+}
+
+.idea-label {
+  display: inline-block;
+  font-size: 0.76rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.idea-label.is-myth {
+  color: #e57a73;
+}
+
+.idea-label.is-real {
+  color: var(--teal);
+}
+
+.idea-card h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.12rem;
+}
+
+.idea-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+}
+
 .mode-bar {
   display: flex;
   gap: 0.65rem;
