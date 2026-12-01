@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <title>How a Quantum Sensor Interferes | Modern Padarth Vijnanam</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Zoom into the double-slit slits to see how a physical sensor actually interacts with photons and electrons — through probe-photon scattering and orthogonal state tagging." />
+  <meta name="keywords" content="quantum sensor, double slit, Feynman microscope, polarization tagging, decoherence, complementarity, physics simulation" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="sensor_interaction.css" />
+  <script type="text/javascript" async
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  <script src="sensor_interaction.js" defer></script>
+</head>
+
+<body>
+  <nav class="top-nav" aria-label="Breadcrumb">
+    <a class="back-link" href="../../index.html">&larr; Modern Padarth Vijnanam</a>
+    <a class="back-link" href="../double-slit/index.html">Double-Slit Overview &rarr;</a>
+  </nav>
+
+  <header class="site-header">
+    <p class="brand">Modern Padarth Vijnanam</p>
+    <h1>How a Quantum Sensor Interferes</h1>
+    <p class="lede">
+      Why does putting a detector at the slits destroy interference?
+      Zoom right into the slits and see the <strong>two real physical mechanisms</strong>:
+      bouncing probe photons off the particle, and tagging the two paths with orthogonal states.
+    </p>
+  </header>
+
+  <main>
+    <section class="lab" aria-label="Interactive sensor mechanism lab">
+      <div class="mode-bar" role="tablist" aria-label="Choose sensor mechanism">
+        <button type="button" class="mode-btn is-active" data-mode="microscope" role="tab" aria-selected="true">
+          1. Probe Photon Scattering (Feynman Microscope)
+        </button>
+        <button type="button" class="mode-btn" data-mode="tagging" role="tab" aria-selected="false">
+          2. Orthogonal Path Tagging (Zero-Kick Entanglement)
+        </button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="si-canvas" aria-label="Zoomed-in quantum sensor interaction animation"></canvas>
+      </div>
+
+      <div class="live-narrator" id="live-narrator" role="status" aria-live="polite">
+        <strong>What's happening right now:</strong> Short-wavelength blue probe photons have enough resolution to tell Slit A from Slit B — but each collision kicks the electron's phase randomly, washing out the interference stripes.
+      </div>
+
+      <!-- Mode 1 Controls: Probe Photon Wavelength -->
+      <div class="control-panel" id="panel-microscope">
+        <div class="control-head">
+          <label for="lambda-slider">Probe Photon Wavelength \(\lambda_{\text{probe}}\) (relative to slit spacing \(d\))</label>
+          <output id="lambda-display" for="lambda-slider">0.35 d &middot; Short (Sharp kick)</output>
+        </div>
+        <input type="range" id="lambda-slider" min="20" max="260" value="35" />
+        <div class="slider-ends">
+          <span>0.2 d &middot; High-energy UV/blue (pinpoint slit, big kick)</span>
+          <span>2.6 d &middot; Low-energy red/IR (blurry, gentle)</span>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="pill-btn is-active" data-lambda="35">Sharp Blue (0.35 d)</button>
+          <button type="button" class="pill-btn" data-lambda="105">Mid Green (1.05 d)</button>
+          <button type="button" class="pill-btn" data-lambda="230">Blurry Red (2.30 d)</button>
+        </div>
+      </div>
+
+      <!-- Mode 2 Controls: Orthogonal Tag Angle -->
+      <div class="control-panel is-hidden" id="panel-tagging">
+        <div class="control-head">
+          <label for="angle-slider">Polarization / State Angle \(\theta\) between Slit A and Slit B</label>
+          <output id="angle-display" for="angle-slider">90&deg; &middot; Perpendicular (Distinguishable)</output>
+        </div>
+        <input type="range" id="angle-slider" min="0" max="90" value="90" />
+        <div class="slider-ends">
+          <span>0&deg; &middot; Identical states (waves can cancel)</span>
+          <span>90&deg; &middot; Orthogonal states (cannot cancel)</span>
+        </div>
+        <div class="preset-row">
+          <button type="button" class="pill-btn" data-angle="0">0&deg; (No tag)</button>
+          <button type="button" class="pill-btn" data-angle="45">45&deg; (Partial tag)</button>
+          <button type="button" class="pill-btn is-active" data-angle="90">90&deg; (Full tag)</button>
+        </div>
+      </div>
+
+      <div class="readouts" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Slit resolution / Distinguishability \(D\)</span>
+          <span class="stat-value" id="si-dist">0.94</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Fringe visibility \(V\)</span>
+          <span class="stat-value" id="si-vis">0.34</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label" id="si-third-label">Photon momentum kick \(h/\lambda\)</span>
+          <span class="stat-value" id="si-third">High</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Complementarity \(V^2 + D^2\)</span>
+          <span class="stat-value" id="si-dual">1.00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn">
+      <h2>Two real ways a sensor kills interference</h2>
+
+      <article>
+        <h3>Mechanism 1: The Probe Photon Microscope (Feynman, 1965)</h3>
+        <p>
+          Suppose you shine a tiny lamp right behind the slits to "see" which slit each electron comes through.
+          To tell Slit A apart from Slit B (separated by distance \(d\)), optical diffraction forces you to use light with wavelength
+          \(\lambda_{\text{probe}} \lesssim d\).
+        </p>
+        <p style="margin-top:0.65rem;">
+          Here is the catch: a photon carries momentum \(p = h / \lambda_{\text{probe}}\).
+          When \(\lambda_{\text{probe}}\) is short enough to resolve the slit, the probe photon hits the electron hard enough to
+          scramble its phase randomly — washing out the interference stripes!
+          If you switch to gentle, long-wavelength red light (\(\lambda_{\text{probe}} > d\)), the kick becomes harmless,
+          <strong>but the flash of light is now wider than the gap between both slits</strong> — so your sensor can no longer tell which slit it came from, and the stripes return!
+        </p>
+      </article>
+
+      <article>
+        <h3>Mechanism 2: Orthogonal State Tagging — even with ZERO kick (D&uuml;rr, Nonn &amp; Rempe, 1998)</h3>
+        <p>
+          For decades, people thought the momentum kick was the whole story. Then in 1998, physicists proved something even deeper:
+          even if the sensor gives <strong>almost zero mechanical kick</strong>, interference still vanishes if the two paths end up in
+          <strong>orthogonal quantum states</strong> (for example, horizontal polarization \(\leftrightarrow\) at Slit A and vertical polarization \(\updownarrow\) at Slit B).
+        </p>
+        <p style="margin-top:0.65rem;">
+          Try setting the angle to <strong>90&deg;</strong> in Mode 2 above. A wave oscillating left-right and a wave oscillating up-down
+          <strong>geometrically cannot cancel each other out</strong> — their overlap is \(\cos(90^\circ) = 0\).
+          More generally, if the tag angle is \(\theta\), fringe visibility is \(V = \cos\theta\) and path distinguishability is \(D = \sin\theta\),
+          automatically obeying \(V^2 + D^2 = \cos^2\theta + \sin^2\theta = 1\).
+        </p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>How a Quantum Sensor Interferes &middot; <a href="../../index.html">Modern Padarth Vijnanam</a></p>
+  </footer>
+</body>
+</html>

@@ -113,33 +113,50 @@
     </section>
 
     <section class="learn">
-      <h2>What you just saw</h2>
+      <h2>What is actually happening?</h2>
 
       <article id="explain-time">
-        <h3>Time dilation</h3>
+        <h3>1. Why the moving clock actually ticks slower (Time Dilation)</h3>
         <p>
-          From Earth’s point of view, light on the moving ship travels a longer diagonal path.
-          Light still moves at <em>c</em>, so each bounce takes more Earth-time. The ship’s clock
-          therefore runs slow: \( t = \gamma \, t_0 \), where
-          \( \gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}} \).
+          Think of a "tick" as one round-trip bounce of a light pulse between two mirrors.
+          On Earth, the mirrors sit still, so the light bounces straight up and down — the shortest possible distance.
         </p>
-        <p class="formula-note">If one second passes on the ship (\(t_0\)), more than one second passes on Earth (\(t\)).</p>
+        <p>
+          On the moving spaceship, the mirrors slide sideways while the light is in mid-air.
+          So from Earth's point of view, the light has to chase the moving mirror along a <strong>longer diagonal zigzag path</strong>.
+          Here is the key rule of nature: <strong>light cannot speed up to compensate</strong> — it still travels at exactly \(c\).
+          Longer distance at the same speed means each bounce takes more Earth-time:
+          \( t = \gamma \, t_0 \), where \( \gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}} \).
+        </p>
+        <p class="formula-note">
+          This isn't a broken clock. Every physical process on the ship — atoms vibrating, chemical reactions, human heartbeats — runs at that exact same slower rate as seen from Earth.
+        </p>
       </article>
 
       <article id="explain-length">
-        <h3>Length contraction</h3>
+        <h3>2. Why the spaceship physically measures shorter (Length Contraction)</h3>
         <p>
-          Lengths measured along the direction of motion shrink for a moving object:
+          Space and time are linked. Because the ship's clock ticks slower by a factor of \(\gamma\), both Earth and the astronaut must still agree on their relative speed \(v = \text{distance} / \text{time}\).
+          For the astronaut's shorter measured travel time to match the same speed \(v\), distances along the direction of motion must shrink by the exact same factor:
           \( \ell = \ell_0 / \gamma = \ell_0 \sqrt{1 - v^2/c^2} \).
-          Height and width stay the same — only the length in the direction of travel contracts.
+        </p>
+        <p class="formula-note">
+          Only the dimension along the direction of travel contracts — the ship's height and width stay completely unchanged.
         </p>
       </article>
 
       <article id="explain-doppler">
-        <h3>Relativistic Doppler effect</h3>
+        <h3>3. Why the light shifts color (Relativistic Doppler Effect)</h3>
         <p>
-          If the ship recedes while transmitting light of frequency \(f_0\), Earth receives a lower frequency
-          \( f = f_0 \sqrt{\dfrac{1 - v/c}{1 + v/c}} \) — a redshift. Approach would blueshift the light instead.
+          Imagine the spaceship sending out light wave crests at a steady beat \(f_0\).
+          Two things happen at once when the ship races away from Earth:
+          (1) each new wave crest is emitted from farther away, stretching the space between crests, and
+          (2) the ship's onboard clock is running slow, so it emits crests less often in Earth-time.
+        </p>
+        <p>
+          Together, Earth receives a lower frequency (redshifted light):
+          \( f = f_0 \sqrt{\dfrac{1 - v/c}{1 + v/c}} \).
+          If the ship flew <em>toward</em> Earth instead, the crests would pile up and shift toward blue.
         </p>
       </article>
     </section>
@@ -147,9 +164,9 @@
     <section class="notes">
       <h2>Honest footnotes</h2>
       <ul>
-        <li>A real Earth satellite is far too slow for these effects to look dramatic; think of a spaceship racing away near light speed.</li>
-        <li>Gravity is ignored here. Gravity warping spacetime is general relativity — a different (and deeper) theory.</li>
-        <li>Nothing with mass can reach or exceed <em>c</em>. As \(v \to c\), \(\gamma\) grows without bound.</li>
+        <li>Everyday rockets and satellites move at less than 0.01% of \(c\), so these effects are tiny in daily life — though GPS satellites still have to correct for relativity every day to stay accurate.</li>
+        <li>Gravity is ignored here. Gravity curving spacetime is <em>general</em> relativity — a deeper theory that builds on this one.</li>
+        <li>Nothing with mass can reach or exceed \(c\). As \(v \to c\), \(\gamma\) shoots toward infinity, requiring infinite energy.</li>
       </ul>
     </section>
   </main>

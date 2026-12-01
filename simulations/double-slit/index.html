@@ -156,38 +156,50 @@
     </section>
 
     <section class="learn">
-      <h2>What is actually happening</h2>
+      <h2>What is actually happening — step by step</h2>
 
       <article>
-        <h3>1. Every arrival is a single dot — interference is statistical</h3>
+        <h3>Step 1: With NO slit sensor, each quantum explores both paths as a wave</h3>
         <p>
-          Even when photons or electrons are fired <em>one at a time</em> with empty space between them,
-          each quantum registers at one localized spot on the back screen. Yet after hundreds or thousands of hits,
-          those dots trace out bright and dark interference fringes:
-          \( P_{12}(y) = |\psi_A(y) + \psi_B(y)|^2 \neq P_A(y) + P_B(y) \).
+          When you fire photons or electrons <em>one at a time</em> with both slits open and the sensor at <strong>0%</strong>,
+          each particle still lands as a single tiny dot on the back screen.
+          So where do the stripes come from?
+        </p>
+        <p style="margin-top:0.65rem;">
+          Between the emitter and the screen, nothing pins the quantum to Slit A or Slit B. Its probability wave passes
+          through <strong>both slits simultaneously</strong>. Where the two waves arrive in sync (crest + crest), dots are very likely to land.
+          Where they arrive out of sync (crest + trough), they cancel out — creating the dark "forbidden" bands where almost no particles ever arrive.
         </p>
       </article>
 
       <article>
-        <h3>2. Why the slit sensor destroys interference</h3>
+        <h3>Step 2: Why adding a physical sensor at the slits destroys the stripes</h3>
         <p>
-          Placing a physical which-path detector at the slits couples the particle's path to the detector's quantum state.
-          When the two paths leave distinguishable physical records in the detector, the cross-term responsible for interference
-          is suppressed by the visibility factor \(V\):
+          To detect whether a tiny photon or electron went through Slit A or Slit B, a sensor cannot just "passively watch" from afar —
+          it must <strong>physically interact</strong> with the particle at the slit (for example, by bouncing a probe photon off it, or by tagging its polarization/quantum state).
+        </p>
+        <p style="margin-top:0.65rem;">
+          That physical interaction leaves a "which-path" record in the sensor. Once Slit A and Slit B leave different physical marks in the sensor,
+          the two waves can no longer cancel each other out. The cross-term in the probability formula shrinks by the visibility factor \(V\):
           $$ P(y) = P_A(y) + P_B(y) + 2\,V\sqrt{P_A(y)P_B(y)}\cos\Delta\phi(y) $$
-          In quantum mechanics, fringe visibility \(V\) and path distinguishability \(D\) obey the
-          Englert–Greenberger–Yasin duality relation \( V^2 + D^2 \le 1 \). At \(D = 1\) (100% sensor coupling),
-          \(V\) must drop to \(0\), leaving the classical sum \(P_A + P_B\).
+          with \(V^2 + D^2 \le 1\). Dialing the sensor from 0% to 100% smoothly turns \(V\) from \(1\) down to \(0\), washing out the stripes into two plain bands.
+        </p>
+        <p style="margin-top:0.75rem;">
+          <a href="../sensor-interaction/index.html" style="color:var(--teal);font-weight:600;text-decoration:none;">
+            &rarr; Zoom in: See <em>how</em> the sensor physically interferes (Probe Photons &amp; Polarization Tagging)
+          </a>
         </p>
       </article>
 
       <article>
-        <h3>3. Why human eyes &amp; computer screens don't matter</h3>
+        <h3>Step 3: Why human eyes &amp; computer screens change nothing</h3>
         <p>
-          In physics, "observation" means a <strong>physical interaction</strong> that transfers information into another
-          physical system (a detector, a photon field, or the environment) — never human awareness.
-          A which-path sensor destroys interference even if the room is completely empty and the saved data file is deleted unread.
-          Conversely, staring at the back screen with your own eyes never destroys interference if no detector interacted at the slits.
+          People get confused because physics uses the everyday word <em>"observer"</em> to mean <strong>any physical measuring device</strong> — a photodiode, a stray air molecule, or a probe photon.
+          It has <strong>nothing to do with human consciousness</strong>.
+        </p>
+        <p style="margin-top:0.65rem;">
+          If the slit sensor is ON inside a locked, empty room and its data is deleted without anyone ever looking, the stripes are <em>still gone</em>.
+          If the slit sensor is OFF and ten people stare straight at the back screen, the stripes <em>still appear</em>.
         </p>
       </article>
     </section>
