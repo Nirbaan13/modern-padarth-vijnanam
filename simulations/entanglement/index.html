@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-  <title>Quantum Entanglement &amp; No-Signaling | Modern Padarth Vijnanam</title>
+  <title>Entanglement &amp; No-Signaling | Modern Padarth Vijnanam</title>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="An interactive Bell's inequality and No-Communication Theorem lab: try to send a faster-than-light message with entangled particles, then run a live CHSH Bell test." />
+  <meta name="description" content="Try to send a faster-than-light message from Earth to Mars using entangled particles, see why the No-Communication Theorem stops you, and run a live CHSH Bell test." />
   <meta name="keywords" content="quantum entanglement, no-communication theorem, Bell inequality, CHSH, faster than light myth, Aspect, Hensen, physics simulation" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="entanglement.css" />
   <script type="text/javascript" async
     src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
@@ -25,10 +25,10 @@
 
   <header class="site-header">
     <p class="brand">Modern Padarth Vijnanam</p>
-    <h1>Entanglement Is Not Faster-Than-Light Texting</h1>
+    <h1>Why Entanglement Can't Text Faster Than Light</h1>
     <p class="lede">
-      Entangled particles stay correlated across light-years — yet the <strong>No-Communication Theorem</strong> proves
-      you can never use entanglement to send a message faster than light. Try to break the speed limit yourself below.
+      Entangled particles stay linked across huge distances, yet you can never use them to send a message faster than light.
+      Try it yourself below: play Alice on Earth, try to signal Bob on Mars, and watch what actually shows up on Bob's screen.
     </p>
   </header>
 
@@ -37,18 +37,18 @@
       <div class="idea-row">
         <article class="idea-card">
           <span class="idea-label is-myth">The Myth</span>
-          <h3>"Flip Particle A to instantly text Particle B"</h3>
+          <h3>"Measure Particle A to instantly signal Particle B"</h3>
           <p>
-            Sci-fi and headlines often claim that measuring Alice's particle sends an instantaneous signal to Bob's
-            particle across the galaxy, breaking Einstein's speed limit \(c\).
+            Sci-fi and headlines make it sound like Alice can flip her particle on Earth and Bob's screen on Mars
+            will immediately spell out a message, beating the speed of light.
           </p>
         </article>
         <article class="idea-card">
-          <span class="idea-label is-real">The Physics</span>
-          <h3>Instant correlations, zero local signal</h3>
+          <span class="idea-label is-real">What Really Happens</span>
+          <h3>Random noise locally, hidden link only after comparing</h3>
           <p>
-            Bob's measurements alone are always <strong>50/50 random noise</strong> no matter what Alice does.
-            The quantum correlation only becomes visible <em>after</em> Alice and Bob compare logs at or below light speed.
+            On Mars, Bob always sees <strong>50% Up and 50% Down random static</strong>, no matter what Alice does.
+            The eerie match only shows up <em>after</em> Alice sends her notebook to Mars at normal light speed.
           </p>
         </article>
       </div>
@@ -57,10 +57,10 @@
     <section class="lab" aria-label="Interactive entanglement and Bell test lab">
       <div class="mode-bar" role="tablist" aria-label="Choose experiment">
         <button type="button" class="mode-btn is-active" data-mode="ftl" role="tab" aria-selected="true">
-          1. Try to Send an FTL Message
+          1. Try to Text Mars (No-Signaling Test)
         </button>
         <button type="button" class="mode-btn" data-mode="bell" role="tab" aria-selected="false">
-          2. Run a CHSH Bell Test (\(S \le 2\) vs \(2\sqrt{2}\))
+          2. Beat Classical Physics (CHSH Bell Test)
         </button>
       </div>
 
@@ -69,8 +69,8 @@
       </div>
 
       <div class="live-narrator" id="ent-narrator" role="status" aria-live="polite">
-        <strong>Try it:</strong> Change Alice's detector angle or turn Alice's measurement ON/OFF, then watch Bob's Mars readout.
-        Bob's local stats stay stuck at ~50% Up / ~50% Down — he cannot tell what Alice did!
+        <strong>Step 1:</strong> Click "Try sending YES (0&deg;)", "Try sending NO (90&deg;)", or turn Alice OFF.
+        Watch Bob's Mars bar on the right: it stays stuck at ~50/50 random noise. Bob has no clue what Alice clicked!
       </div>
 
       <!-- MODE 1 CONTROLS: FTL Challenge -->
@@ -79,19 +79,19 @@
           <div class="control-card">
             <div class="control-head">
               <label for="alice-angle">Alice's Detector (Earth)</label>
-              <output id="alice-angle-out" for="alice-angle">0&deg;</output>
+              <output id="alice-angle-out" for="alice-angle">0&deg; ("YES")</output>
             </div>
             <input type="range" id="alice-angle" min="0" max="180" value="0" />
             <div class="preset-row">
-              <button type="button" class="pill-btn is-active" data-alice-preset="0">Try "Bit 0" (0&deg;)</button>
-              <button type="button" class="pill-btn" data-alice-preset="90">Try "Bit 1" (90&deg;)</button>
-              <button type="button" class="pill-btn" id="btn-alice-toggle">Alice Measuring: ON</button>
+              <button type="button" class="pill-btn is-active" data-alice-preset="0">Send "YES" (0&deg;)</button>
+              <button type="button" class="pill-btn" data-alice-preset="90">Send "NO" (90&deg;)</button>
+              <button type="button" class="pill-btn is-active" id="btn-alice-toggle">Alice Measuring: ON</button>
             </div>
           </div>
 
           <div class="control-card">
             <div class="control-head">
-              <label for="bob-angle">Bob's Detector (Mars &middot; 12 light-min away)</label>
+              <label for="bob-angle">Bob's Detector (Mars, 12 light-min away)</label>
               <output id="bob-angle-out" for="bob-angle">0&deg;</output>
             </div>
             <input type="range" id="bob-angle" min="0" max="180" value="0" />
@@ -111,7 +111,7 @@
             <button type="button" class="act-btn is-ghost" id="btn-reset-ftl">Reset</button>
           </div>
           <button type="button" class="act-btn is-amber" id="btn-compare">
-            Compare Logs (after 12-min light signal): OFF
+            Send Alice's Log by Radio (Light Speed)
           </button>
         </div>
 
@@ -121,16 +121,16 @@
             <span class="stat-value" id="stat-pairs">0</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Bob's local &uarr; rate (always ~50%)</span>
+            <span class="stat-label">Bob's &uarr; rate (always ~50%)</span>
             <span class="stat-value" id="stat-bob-up">50.0%</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Bob's local &darr; rate (always ~50%)</span>
+            <span class="stat-label">Bob's &darr; rate (always ~50%)</span>
             <span class="stat-value" id="stat-bob-down">50.0%</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Joint correlation \(E(a,b)\)</span>
-            <span class="stat-value" id="stat-corr">Locked (compare logs)</span>
+            <span class="stat-label">Alice vs. Bob correlation</span>
+            <span class="stat-value" id="stat-corr">Locked (send radio log)</span>
           </div>
         </div>
       </div>
@@ -139,13 +139,13 @@
       <div id="controls-bell" class="is-hidden">
         <div class="control-card">
           <div class="control-head">
-            <span class="control-title">Compare Quantum Singlet vs. Classical Hidden Variables</span>
-            <span class="control-sub">Optimal CHSH angles: \(a_1=0^\circ,\; a_2=90^\circ,\; b_1=45^\circ,\; b_2=135^\circ\)</span>
+            <span class="control-title">Quantum Entanglement vs. Pre-Packed Classical Instructions</span>
+            <span class="control-sub">CHSH test angles: \(a_1=0^\circ,\; a_2=90^\circ,\; b_1=45^\circ,\; b_2=135^\circ\)</span>
           </div>
           <div class="action-bar" style="margin-top:0.65rem;">
             <div class="segmented" role="group" aria-label="Physics model">
-              <button type="button" class="seg-btn is-active" data-bell-model="quantum">Quantum Singlet \(|\Psi^-\rangle\)</button>
-              <button type="button" class="seg-btn" data-bell-model="classical">Classical Hidden Variables</button>
+              <button type="button" class="seg-btn is-active" data-bell-model="quantum">Real Quantum Singlet \(|\Psi^-\rangle\)</button>
+              <button type="button" class="seg-btn" data-bell-model="classical">Classical Pre-Packed Instructions</button>
             </div>
             <div class="action-buttons">
               <button type="button" class="act-btn is-primary" id="btn-run-bell">Run +2,000 Trials</button>
@@ -156,106 +156,103 @@
 
         <div class="readouts" aria-live="polite">
           <div class="stat">
-            <span class="stat-label">CHSH Trials</span>
+            <span class="stat-label">Trials run</span>
             <span class="stat-value" id="bell-trials">0</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Measured CHSH Value \(S\)</span>
-            <span class="stat-value" id="bell-s">0.00</span>
+            <span class="stat-label">Measured CHSH Score \(S\)</span>
+            <span class="stat-value" id="bell-s">0.000</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Classical Limit (Bell Bound)</span>
+            <span class="stat-label">Classical Ceiling (Bell Bound)</span>
             <span class="stat-value">\(S \le 2.00\)</span>
           </div>
           <div class="stat">
-            <span class="stat-label">Result</span>
-            <span class="stat-value" id="bell-verdict">Run trials</span>
+            <span class="stat-label">Verdict</span>
+            <span class="stat-value" id="bell-verdict">Click Run Trials</span>
           </div>
         </div>
       </div>
     </section>
 
     <section class="learn">
-      <h2>What is actually happening — step by step</h2>
+      <h2>How it actually works</h2>
 
       <article>
-        <h3>Step 1: Why Alice CANNOT force Bob's outcome</h3>
+        <h3>1. Why Alice can't force a message onto Bob's screen</h3>
         <p>
-          In the spin singlet state \(|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)\),
-          Alice does <strong>not</strong> get to choose whether her particle comes out \(\uparrow\) or \(\downarrow\).
-          Her own measurement is completely random (50% \(\uparrow\), 50% \(\downarrow\)).
+          In an entangled spin singlet state \(|\Psi^-\rangle = \frac{1}{\sqrt{2}}(|\uparrow\downarrow\rangle - |\downarrow\uparrow\rangle)\),
+          Alice does not get to pick whether her particle comes out \(\uparrow\) or \(\downarrow\). Her own measurement is pure 50/50 chance.
         </p>
         <p style="margin-top:0.65rem;">
-          What if Alice tries to signal by rotating her detector to a different angle \(a\)?
-          Look at Bob's total probability of seeing \(\uparrow\) at his angle \(b\), summing over both things Alice could have gotten:
+          What if Alice tries to sneak a message across by rotating her detector to a different angle \(a\)?
+          Add up Bob's total chance of seeing \(\uparrow\) at his angle \(b\), covering both things Alice could have gotten:
           $$ P(B = \uparrow \mid a, b) = \frac{1 - \cos(a - b)}{4} + \frac{1 + \cos(a - b)}{4} = \frac{1}{2} $$
-          The \(\cos(a - b)\) terms <strong>cancel identically</strong>. Formally, Bob's reduced density matrix is always
-          \(\rho_B = \mathrm{Tr}_A(|\Psi^-\rangle\langle\Psi^-|) = \tfrac{1}{2}I\), regardless of any local operation Alice performs.
-          That is the <strong>No-Communication Theorem</strong> (Eberhard 1978; Ghirardi, Rimini &amp; Weber 1980).
+          The angle terms cancel out completely. In quantum mechanics, Bob's local state is always \(\rho_B = \tfrac{1}{2}I\),
+          no matter what Alice does on Earth. That is the <strong>No-Communication Theorem</strong> (Eberhard 1978; Ghirardi, Rimini, and Weber 1980).
         </p>
       </article>
 
       <article>
-        <h3>Step 2: Then why isn't it just "a pair of pre-packed gloves"?</h3>
+        <h3>2. Why it still isn't just "a pair of gloves in two boxes"</h3>
         <p>
-          If Alice and Bob just find opposite spins at the same angle, you might think:
-          <em>"Easy! Maybe each pair was simply created with pre-set instructions — like putting a left glove in Alice's box and a right glove in Bob's box."</em>
+          If Alice and Bob only ever saw opposite results at the same angle, there would be a boring explanation:
+          maybe each pair simply left the source with pre-set instructions, like putting a left glove in Alice's box and a right glove in Bob's box.
         </p>
         <p style="margin-top:0.65rem;">
-          In 1964, John Bell proved that <strong>any</strong> local pre-packed instruction theory must obey the CHSH inequality:
+          In 1964, John Bell proved that <strong>any</strong> local pre-packed instruction list must obey the CHSH limit:
           $$ S = |E(a_1, b_1) - E(a_1, b_2) + E(a_2, b_1) + E(a_2, b_2)| \le 2 $$
-          Yet quantum mechanics predicts \(E(a, b) = -\cos(a - b)\), which reaches \(S = 2\sqrt{2} \approx 2.828 > 2\)!
-          Nature really does have stronger-than-classical correlations — <strong>without ever allowing faster-than-light signaling</strong>.
+          Real entangled particles follow \(E(a, b) = -\cos(a - b)\) and reach \(S = 2\sqrt{2} \approx 2.828\), smashing past 2.0.
+          Nature really does produce correlations stronger than any classical hidden recipe, yet still refuses to let anyone send a faster-than-light text.
         </p>
       </article>
 
       <article>
-        <h3>Step 3: How correlations stay consistent with Einstein's relativity</h3>
+        <h3>3. Why Einstein's speed limit stays safe</h3>
         <p>
-          Because Bob's local statistics never change when Alice measures, no energy, matter, or usable bit of information
-          travels between Earth and Mars. To even <em>discover</em> that their data violated Bell's inequality (\(S > 2\)),
-          Alice and Bob must bring their notebooks together using a normal radio signal or rocket moving at or below \(c\).
+          Because Bob's screen looks like identical 50/50 coin flips either way, zero usable information travels faster than light.
+          To even notice that their results beat Bell's limit, Alice and Bob have to compare their notebooks using a normal radio signal or spacecraft moving at or below \(c\).
         </p>
       </article>
     </section>
 
     <section class="sources">
-      <h2>Peer-reviewed sources &amp; landmark experiments</h2>
+      <h2>Peer-reviewed papers &amp; landmark experiments</h2>
       <ul>
         <li>
-          <strong>A. Einstein, B. Podolsky, and N. Rosen (1935)</strong> &mdash;
+          <strong>A. Einstein, B. Podolsky, and N. Rosen (1935):</strong>
           <em>"Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?"</em> Physical Review 47, 777.
         </li>
         <li>
-          <strong>J. S. Bell (1964)</strong> &mdash;
-          <em>"On the Einstein Podolsky Rosen Paradox,"</em> Physics Physique Fizika 1(3), 195&ndash;200.
+          <strong>J. S. Bell (1964):</strong>
+          <em>"On the Einstein Podolsky Rosen Paradox,"</em> Physics Physique Fizika 1(3), 195-200.
         </li>
         <li>
-          <strong>J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt (1969)</strong> &mdash;
+          <strong>J. F. Clauser, M. A. Horne, A. Shimony, and R. A. Holt (1969):</strong>
           <em>"Proposed Experiment to Test Local Hidden-Variable Theories,"</em> Physical Review Letters 23, 880 (the CHSH inequality \(|S| \le 2\)).
         </li>
         <li>
-          <strong>P. H. Eberhard (1978)</strong> &amp; <strong>G. C. Ghirardi, A. Rimini, and T. Weber (1980)</strong> &mdash;
-          Formal proofs of the <em>No-Communication Theorem</em> (Lettere al Nuovo Cimento 27, 293&ndash;298): local measurements on an entangled subsystem leave the distant subsystem's statistics strictly invariant.
+          <strong>P. H. Eberhard (1978) &amp; G. C. Ghirardi, A. Rimini, and T. Weber (1980):</strong>
+          Formal proofs of the <em>No-Communication Theorem</em> (Lettere al Nuovo Cimento 27, 293-298), showing local operations on one entangled particle never change the distant particle's measurement statistics.
         </li>
         <li>
-          <strong>A. Aspect, J. Dalibard, and G. Roger (1982)</strong> &mdash;
-          <em>"Experimental Test of Bell's Inequalities Using Time-Varying Analyzers,"</em> Physical Review Letters 49, 1804&ndash;1807. Switched detector angles in-flight faster than light could cross between them; violated Bell's inequality by 5 standard deviations.
+          <strong>A. Aspect, J. Dalibard, and G. Roger (1982):</strong>
+          <em>"Experimental Test of Bell's Inequalities Using Time-Varying Analyzers,"</em> Physical Review Letters 49, 1804-1807. Switched detector angles mid-flight faster than light could cross between them and violated Bell's inequality by 5 standard deviations.
         </li>
         <li>
-          <strong>B. Hensen et al. (2015)</strong> &mdash;
-          <em>"Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres,"</em> Nature 526, 682&ndash;686. Closed locality, detection, and memory loopholes simultaneously, measuring \(S = 2.42 \pm 0.20 > 2\).
+          <strong>B. Hensen et al. (2015):</strong>
+          <em>"Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres,"</em> Nature 526, 682-686. Closed locality, detection, and memory loopholes simultaneously, measuring \(S = 2.42 \pm 0.20\).
         </li>
         <li>
-          <strong>S. Storz et al. (2023)</strong> &mdash;
-          <em>"Loophole-free Bell inequality violation with superconducting circuits,"</em> Nature 617, 265&ndash;270. Over 1 million trials across a 30 m cryogenic link, measuring \(S = 2.0747 \pm 0.0033\).
+          <strong>S. Storz et al. (2023):</strong>
+          <em>"Loophole-free Bell inequality violation with superconducting circuits,"</em> Nature 617, 265-270. Tested over 1 million trials across a 30 m cryogenic link, measuring \(S = 2.0747 \pm 0.0033\).
         </li>
       </ul>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Quantum Entanglement &amp; No-Signaling &middot; <a href="../../index.html">Modern Padarth Vijnanam</a></p>
+    <p>Entanglement &amp; No-Signaling &middot; <a href="../../index.html">Modern Padarth Vijnanam</a></p>
   </footer>
 </body>
 </html>

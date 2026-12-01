@@ -3,188 +3,200 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Modern Padarth Vijnanam — Interactive Physics Visualizations</title>
-  <meta name="description" content="Interactive, experiment-grounded visualizations of modern physics — special relativity, quantum mechanics, and the double-slit experiment." />
+  <title>Modern Padarth Vijnanam | Interactive Physics Labs</title>
+  <meta name="description" content="Interactive physics visualizations built from real experiments: special relativity, the double-slit experiment, quantum sensors, and entanglement." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/site.css" />
 </head>
 <body>
+  <nav class="site-nav" aria-label="Primary">
+    <div class="nav-inner">
+      <a class="nav-brand" href="index.html">
+        <span class="nav-sanskrit" lang="sa">पदार्थ विज्ञानम्</span>
+        <span class="nav-title">Modern Padarth Vijnanam</span>
+      </a>
+      <div class="nav-links">
+        <a href="#labs">Simulations</a>
+        <a href="#approach">About</a>
+      </div>
+    </div>
+  </nav>
+
   <header class="hero">
-    <p class="eyebrow" lang="sa">पदार्थ विज्ञानम्</p>
-    <h1>Modern Padarth Vijnanam</h1>
+    <p class="eyebrow">Interactive Physics Observatory</p>
+    <h1>See what the physics actually does.</h1>
     <p class="lede">
-      Interactive visualizations of modern physics, grounded in real experiments.
-      Explore how space, time, and quantum systems actually behave — without the pop-science myths.
+      A growing collection of interactive labs built around real experiments and equations.
+      Move the sliders, test famous pop-science myths yourself, and watch how nature actually responds.
     </p>
+    <div class="hero-actions">
+      <a class="hero-btn is-primary" href="#labs">Explore the 4 Labs</a>
+      <a class="hero-btn" href="simulations/double-slit/index.html">Start with Double-Slit</a>
+    </div>
   </header>
 
   <main>
-    <section class="catalog" aria-label="Interactive simulations">
+    <section id="labs" class="catalog" aria-label="Interactive simulations">
       <div class="section-head">
         <h2>Interactive Labs</h2>
-        <p>Every simulation runs live in your browser with real equations and adjustable parameters.</p>
+        <p>Every animation runs live in your browser using the actual equations from peer-reviewed experiments.</p>
       </div>
 
       <div class="sim-grid">
         <a class="sim-card" href="simulations/double-slit/index.html">
           <div class="sim-preview" aria-hidden="true">
-            <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="150" fill="#06121b" />
-              <!-- Emitter -->
-              <circle cx="34" cy="75" r="7" fill="#3ecfbe" />
-              <circle cx="34" cy="75" r="14" stroke="#3ecfbe" stroke-opacity="0.3" stroke-width="1.5" />
-              <!-- Barrier with two slits -->
-              <rect x="128" y="10" width="6" height="44" rx="2" fill="#325064" />
-              <rect x="128" y="66" width="6" height="18" rx="2" fill="#325064" />
-              <rect x="128" y="96" width="6" height="44" rx="2" fill="#325064" />
-              <!-- Wave ripples from slits -->
-              <path d="M138 60 A26 26 0 0 1 138 88" stroke="#3ecfbe" stroke-opacity="0.35" stroke-width="1.4" />
-              <path d="M144 46 A48 48 0 0 1 144 102" stroke="#3ecfbe" stroke-opacity="0.28" stroke-width="1.4" />
-              <path d="M152 30 A72 72 0 0 1 152 118" stroke="#3ecfbe" stroke-opacity="0.22" stroke-width="1.4" />
-              <path d="M164 16 A98 98 0 0 1 164 134" stroke="#3ecfbe" stroke-opacity="0.16" stroke-width="1.4" />
-              <!-- Sensor accent -->
-              <circle cx="144" cy="60" r="3" fill="#e8a35c" />
-              <circle cx="144" cy="90" r="3" fill="#e8a35c" />
-              <!-- Interference curve on right -->
-              <rect x="278" y="12" width="3" height="126" fill="#2c495d" />
-              <path d="M286 18 C292 22, 292 28, 286 32 C302 38, 302 48, 286 54 C332 64, 332 86, 286 96 C302 102, 302 112, 286 118 C292 122, 292 128, 286 132" stroke="#3ecfbe" stroke-width="2" fill="rgba(62,207,190,0.12)" />
-              <!-- Sample dots on screen -->
-              <circle cx="279" cy="75" r="2.2" fill="#e7f0f6" />
-              <circle cx="279" cy="71" r="1.8" fill="#3ecfbe" />
-              <circle cx="279" cy="79" r="1.8" fill="#3ecfbe" />
-              <circle cx="279" cy="43" r="1.7" fill="#3ecfbe" />
-              <circle cx="279" cy="107" r="1.7" fill="#3ecfbe" />
+            <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="160" fill="#07131d" />
+              <circle cx="36" cy="80" r="7" fill="#3ecfbe" />
+              <circle cx="36" cy="80" r="15" stroke="#3ecfbe" stroke-opacity="0.28" stroke-width="1.5" />
+              <rect x="128" y="14" width="6" height="45" rx="2" fill="#36576c" />
+              <rect x="128" y="71" width="6" height="18" rx="2" fill="#36576c" />
+              <rect x="128" y="101" width="6" height="45" rx="2" fill="#36576c" />
+              <path d="M138 65 A26 26 0 0 1 138 93" stroke="#3ecfbe" stroke-opacity="0.38" stroke-width="1.4" />
+              <path d="M144 51 A48 48 0 0 1 144 107" stroke="#3ecfbe" stroke-opacity="0.3" stroke-width="1.4" />
+              <path d="M152 35 A72 72 0 0 1 152 123" stroke="#3ecfbe" stroke-opacity="0.22" stroke-width="1.4" />
+              <path d="M164 21 A98 98 0 0 1 164 139" stroke="#3ecfbe" stroke-opacity="0.16" stroke-width="1.4" />
+              <circle cx="144" cy="65" r="3.2" fill="#e8a35c" />
+              <circle cx="144" cy="95" r="3.2" fill="#e8a35c" />
+              <rect x="278" y="16" width="3" height="128" fill="#2d4c61" />
+              <path d="M286 22 C292 26, 292 32, 286 36 C302 42, 302 52, 286 58 C334 68, 334 92, 286 102 C302 108, 302 118, 286 124 C292 128, 292 134, 286 138" stroke="#3ecfbe" stroke-width="2" fill="rgba(62,207,190,0.13)" />
+              <circle cx="279" cy="80" r="2.2" fill="#e7f0f6" />
+              <circle cx="279" cy="75" r="1.8" fill="#3ecfbe" />
+              <circle cx="279" cy="85" r="1.8" fill="#3ecfbe" />
+              <circle cx="279" cy="48" r="1.7" fill="#3ecfbe" />
+              <circle cx="279" cy="112" r="1.7" fill="#3ecfbe" />
             </svg>
           </div>
           <div class="sim-body">
-            <span class="sim-tag">Quantum Mechanics</span>
+            <div class="sim-meta">
+              <span class="sim-tag">Quantum Mechanics</span>
+              <span class="sim-num">01</span>
+            </div>
             <h3>Double-Slit Experiment: Sensor vs. Myth</h3>
             <p>
-              Challenge the "human consciousness" myth. Dial a physical which-path sensor from 0% to 100%,
-              toggle whether a human is watching, and watch interference obey <em>V</em><sup>2</sup> + <em>D</em><sup>2</sup> &le; 1.
+              Does human consciousness collapse light? Dial a physical slit sensor from 0% to 100%,
+              switch who is watching, and see why only physical interaction destroys the stripes.
             </p>
-            <span class="sim-cta">Launch simulation &rarr;</span>
+            <span class="sim-cta">Open lab &rarr;</span>
           </div>
         </a>
 
         <a class="sim-card" href="simulations/sensor-interaction/index.html">
           <div class="sim-preview" aria-hidden="true">
-            <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="150" fill="#06121b" />
-              <!-- Barrier with two slits -->
-              <rect x="108" y="12" width="6" height="40" rx="2" fill="#325064" />
-              <rect x="108" y="64" width="6" height="22" rx="2" fill="#325064" />
-              <rect x="108" y="98" width="6" height="40" rx="2" fill="#325064" />
-              <!-- Probe photon lamp & flash -->
-              <rect x="150" y="124" width="44" height="14" rx="4" fill="#162d3d" stroke="#e8a35c" stroke-width="1.3" />
-              <line x1="172" y1="122" x2="142" y2="62" stroke="#e8a35c" stroke-width="1.6" stroke-dasharray="4 3" />
-              <circle cx="142" cy="58" r="16" stroke="#e8a35c" stroke-opacity="0.65" stroke-dasharray="3 3" stroke-width="1.3" />
-              <circle cx="142" cy="58" r="5" fill="#e8a35c" />
-              <!-- Deflected particle & tag waves -->
-              <path d="M142 58 Q210 44 282 52" stroke="#e8a35c" stroke-width="1.8" fill="none" />
-              <path d="M118 92 Q200 104 282 94" stroke="#3ecfbe" stroke-width="1.8" stroke-opacity="0.6" fill="none" />
-              <!-- Two-band classical curve -->
-              <rect x="284" y="14" width="3" height="122" fill="#2c495d" />
-              <path d="M292 22 C318 40, 326 62, 304 75 C326 88, 318 110, 292 128" stroke="#e8a35c" stroke-width="2" fill="rgba(232,163,92,0.14)" />
+            <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="160" fill="#07131d" />
+              <rect x="108" y="16" width="6" height="42" rx="2" fill="#36576c" />
+              <rect x="108" y="69" width="6" height="22" rx="2" fill="#36576c" />
+              <rect x="108" y="102" width="6" height="42" rx="2" fill="#36576c" />
+              <rect x="150" y="130" width="44" height="14" rx="4" fill="#162d3d" stroke="#e8a35c" stroke-width="1.3" />
+              <line x1="172" y1="128" x2="142" y2="66" stroke="#e8a35c" stroke-width="1.6" stroke-dasharray="4 3" />
+              <circle cx="142" cy="62" r="16" stroke="#e8a35c" stroke-opacity="0.65" stroke-dasharray="3 3" stroke-width="1.3" />
+              <circle cx="142" cy="62" r="5" fill="#e8a35c" />
+              <path d="M142 62 Q210 48 282 56" stroke="#e8a35c" stroke-width="1.8" fill="none" />
+              <path d="M118 96 Q200 108 282 98" stroke="#3ecfbe" stroke-width="1.8" stroke-opacity="0.6" fill="none" />
+              <rect x="284" y="18" width="3" height="124" fill="#2d4c61" />
+              <path d="M292 26 C318 44, 326 66, 304 80 C326 94, 318 116, 292 134" stroke="#e8a35c" stroke-width="2" fill="rgba(232,163,92,0.14)" />
             </svg>
           </div>
           <div class="sim-body">
-            <span class="sim-tag">Quantum Measurement</span>
+            <div class="sim-meta">
+              <span class="sim-tag">Quantum Measurement</span>
+              <span class="sim-num">02</span>
+            </div>
             <h3>How a Quantum Sensor Interferes</h3>
             <p>
-              Zoom right into the slits. See how short-wavelength probe photons kick electrons
-              and how orthogonal polarization tags kill interference even with zero mechanical kick.
+              Zoom right into the slits. Watch short-wavelength probe photons kick electrons,
+              and see how perpendicular polarization tags stop wave cancellation even with zero kick.
             </p>
-            <span class="sim-cta">Launch simulation &rarr;</span>
+            <span class="sim-cta">Open lab &rarr;</span>
           </div>
         </a>
 
         <a class="sim-card" href="simulations/entanglement/index.html">
           <div class="sim-preview" aria-hidden="true">
-            <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="150" fill="#06121b" />
-              <!-- Link line -->
-              <line x1="68" y1="75" x2="292" y2="75" stroke="#3ecfbe" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 5" />
-              <!-- Alice detector -->
-              <circle cx="62" cy="75" r="26" fill="#0b1e2c" stroke="#3ecfbe" stroke-width="1.6" />
-              <line x1="62" y1="57" x2="62" y2="93" stroke="#3ecfbe" stroke-width="2.4" stroke-linecap="round" />
-              <!-- Entangled source -->
-              <circle cx="180" cy="75" r="10" fill="#0b2230" stroke="#3ecfbe" stroke-width="1.6" />
-              <circle cx="180" cy="75" r="18" stroke="#3ecfbe" stroke-opacity="0.28" stroke-width="1.4" />
-              <!-- Flying pair -->
-              <circle cx="122" cy="75" r="4" fill="#3ecfbe" />
-              <circle cx="238" cy="75" r="4" fill="#e8a35c" />
-              <!-- Bob detector -->
-              <circle cx="298" cy="75" r="26" fill="#0b1e2c" stroke="#e8a35c" stroke-width="1.6" />
-              <line x1="286" y1="63" x2="310" y2="87" stroke="#e8a35c" stroke-width="2.4" stroke-linecap="round" />
+            <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="160" fill="#07131d" />
+              <line x1="68" y1="80" x2="292" y2="80" stroke="#3ecfbe" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="5 5" />
+              <circle cx="62" cy="80" r="26" fill="#0b1e2c" stroke="#3ecfbe" stroke-width="1.6" />
+              <line x1="62" y1="62" x2="62" y2="98" stroke="#3ecfbe" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="180" cy="80" r="10" fill="#0b2230" stroke="#3ecfbe" stroke-width="1.6" />
+              <circle cx="180" cy="80" r="19" stroke="#3ecfbe" stroke-opacity="0.28" stroke-width="1.4" />
+              <circle cx="122" cy="80" r="4" fill="#3ecfbe" />
+              <circle cx="238" cy="80" r="4" fill="#e8a35c" />
+              <circle cx="298" cy="80" r="26" fill="#0b1e2c" stroke="#e8a35c" stroke-width="1.6" />
+              <line x1="286" y1="68" x2="310" y2="92" stroke="#e8a35c" stroke-width="2.4" stroke-linecap="round" />
             </svg>
           </div>
           <div class="sim-body">
-            <span class="sim-tag">Quantum Nonlocality</span>
+            <div class="sim-meta">
+              <span class="sim-tag">Quantum Nonlocality</span>
+              <span class="sim-num">03</span>
+            </div>
             <h3>Entanglement &amp; No-Signaling</h3>
             <p>
-              Try to send a faster-than-light message from Earth to Mars using entangled spins —
-              then run a live CHSH Bell test (<em>S</em> &le; 2 vs. 2&radic;2) to beat classical physics.
+              Try to text Mars faster than light using entangled spins. See why Bob always gets
+              50/50 random noise, then run a live CHSH Bell test to beat classical physics.
             </p>
-            <span class="sim-cta">Launch simulation &rarr;</span>
+            <span class="sim-cta">Open lab &rarr;</span>
           </div>
         </a>
 
         <a class="sim-card" href="simulations/special-relativity/index.html">
           <div class="sim-preview" aria-hidden="true">
-            <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect width="360" height="150" fill="#06121b" />
-              <!-- Earth light clock -->
-              <line x1="74" y1="36" x2="118" y2="36" stroke="#6a9be8" stroke-width="3" stroke-linecap="round" />
-              <line x1="74" y1="114" x2="118" y2="114" stroke="#6a9be8" stroke-width="3" stroke-linecap="round" />
-              <line x1="96" y1="39" x2="96" y2="111" stroke="#e8a35c" stroke-width="2" stroke-dasharray="4 4" />
-              <circle cx="96" cy="75" r="4.5" fill="#e8a35c" />
-              <!-- Moving light clock zigzag -->
-              <line x1="184" y1="36" x2="224" y2="36" stroke="#3ecfbe" stroke-width="3" stroke-linecap="round" />
-              <line x1="184" y1="114" x2="224" y2="114" stroke="#3ecfbe" stroke-width="3" stroke-linecap="round" />
-              <line x1="256" y1="36" x2="296" y2="36" stroke="#3ecfbe" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
-              <line x1="256" y1="114" x2="296" y2="114" stroke="#3ecfbe" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
-              <polyline points="204,111 240,39 276,111" stroke="#e8a35c" stroke-width="2" fill="none" />
-              <circle cx="240" cy="39" r="4.5" fill="#e8a35c" />
+            <svg viewBox="0 0 360 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="160" fill="#07131d" />
+              <line x1="74" y1="40" x2="118" y2="40" stroke="#6a9be8" stroke-width="3" stroke-linecap="round" />
+              <line x1="74" y1="120" x2="118" y2="120" stroke="#6a9be8" stroke-width="3" stroke-linecap="round" />
+              <line x1="96" y1="43" x2="96" y2="117" stroke="#e8a35c" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="96" cy="80" r="4.5" fill="#e8a35c" />
+              <line x1="184" y1="40" x2="224" y2="40" stroke="#3ecfbe" stroke-width="3" stroke-linecap="round" />
+              <line x1="184" y1="120" x2="224" y2="120" stroke="#3ecfbe" stroke-width="3" stroke-linecap="round" />
+              <line x1="256" y1="40" x2="296" y2="40" stroke="#3ecfbe" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+              <line x1="256" y1="120" x2="296" y2="120" stroke="#3ecfbe" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+              <polyline points="204,117 240,43 276,117" stroke="#e8a35c" stroke-width="2" fill="none" />
+              <circle cx="240" cy="43" r="4.5" fill="#e8a35c" />
             </svg>
           </div>
           <div class="sim-body">
-            <span class="sim-tag">Relativity</span>
+            <div class="sim-meta">
+              <span class="sim-tag">Relativity</span>
+              <span class="sim-num">04</span>
+            </div>
             <h3>Special Relativity</h3>
             <p>
-              Drag a spaceship up to 99% of light speed and see Einstein's light clock tick slower,
-              lengths contract along motion, and light shift color via the relativistic Doppler effect.
+              Push a spaceship up to 99% of light speed and watch Einstein's light clock tick slower,
+              lengths contract along motion, and transmitted light shift red.
             </p>
-            <span class="sim-cta">Launch simulation &rarr;</span>
+            <span class="sim-cta">Open lab &rarr;</span>
           </div>
         </a>
       </div>
     </section>
 
-    <section class="principles" aria-label="Approach">
+    <section id="approach" class="principles" aria-label="How this site is built">
       <div class="principle-grid">
         <article>
-          <h3>Real physics, not cartoons</h3>
+          <h3>Real equations under the hood</h3>
           <p>
-            Every curve and particle hit is computed directly from the underlying equations — Lorentz
-            factors, Fraunhofer diffraction, and quantum complementarity.
+            Nothing here is hand-drawn cartoon animation. Every curve, particle hit, and correlation
+            comes directly from the real formulas of relativity and quantum mechanics.
           </p>
         </article>
         <article>
-          <h3>Test myths interactively</h3>
+          <h3>Test the myths yourself</h3>
           <p>
-            Instead of taking textbook slogans on faith, toggle the variables yourself and see which
-            physical interactions actually change the outcome.
+            Instead of repeating vague pop-science slogans, each lab lets you flip the controls
+            and see for yourself which physical interactions actually change the result.
           </p>
         </article>
         <article>
-          <h3>Grounded in experiments</h3>
+          <h3>Backed by real lab papers</h3>
           <p>
-            Each visualization cites the peer-reviewed laboratory experiments behind it so you can
-            trace every claim back to real measurements.
+            Every quantum simulation cites the peer-reviewed experiments behind it, so you can
+            trace each idea straight back to how physicists measured it in the lab.
           </p>
         </article>
       </div>

@@ -1,4 +1,4 @@
-/* Special Relativity — interactive science-fair visualization */
+/* Special Relativity, interactive science-fair visualization */
 
 let canvas, context;
 let speedSlider, speedDisplay, speedInput;
@@ -32,9 +32,9 @@ const MODE_HINTS = {
   lightclock:
     "A light clock times each tick by how long a light pulse takes to bounce between mirrors. Same light speed + longer zigzag path = slower ticks on the moving ship.",
   length:
-    "Only length along the direction of travel shrinks. Watch the flying ship compress compared with the same ship at rest — height stays the same.",
+    "Only length along the direction of travel shrinks. Watch the flying ship compress compared with the same ship at rest, height stays the same.",
   doppler:
-    "The ship sends out circular light waves while flying away. Earth receives stretched, redder waves — the relativistic Doppler redshift.",
+    "The ship sends out circular light waves while flying away. Earth receives stretched, redder waves, the relativistic Doppler redshift.",
 };
 
 function getGamma(v) {
@@ -144,7 +144,7 @@ function bindModeButtons() {
   const bar = document.querySelector(".mode-bar");
   if (!bar) return;
 
-  // Event delegation — survives re-renders and is hard to miss
+  // Event delegation: survives re-renders and is hard to miss
   bar.addEventListener("click", function (e) {
     const btn = e.target.closest(".mode-btn");
     if (!btn) return;
@@ -307,7 +307,7 @@ function drawLightClockPanel(cx, top, height, pulse, phase, color, label, flash,
   const travel = height - 2 * mirrorH;
   const goingUp = ((phase % 2) + 2) % 2 < 1;
 
-  // Drift grows with speed — longer path in the lab frame
+  // Drift grows with speed: longer path in the lab frame
   const drift = moving ? 24 + beta * 90 : 0;
   const left = cx - drift / 2;
   const right = cx + drift / 2;
@@ -433,7 +433,7 @@ function roundRect(x, y, w, h, r) {
 }
 
 function renderLightClockMode() {
-  drawTitle("Light clocks — why moving clocks run slow");
+  drawTitle("Light clocks: why moving clocks run slow");
 
   const midY = canvasHeight * 0.58;
   const clockH = canvasHeight * 0.4;
@@ -485,13 +485,13 @@ function renderLightClockMode() {
   context.font = (mobile ? 11 : 14) + 'px "Sofia Sans", sans-serif';
   const msg =
     beta < 0.04
-      ? "At rest, both light paths are the same — clocks tick together."
+      ? "At rest, both light paths are the same: clocks tick together."
       : "Longer zigzag path at speed c → ship clock ticks slower (γ = " + gamma.toFixed(2) + ")";
   context.fillText(msg, canvasWidth / 2, canvasHeight - 14);
 }
 
 function renderLengthMode() {
-  drawTitle("Length contraction — why fast objects look shorter");
+  drawTitle("Length contraction: why fast objects look shorter");
 
   const margin = canvasWidth * 0.07;
   const yRest = canvasHeight * 0.34;
@@ -503,8 +503,8 @@ function renderLengthMode() {
   context.fillStyle = "#8aa3b5";
   context.font = (mobile ? 12 : 14) + 'px "Sofia Sans", sans-serif';
   context.textAlign = "left";
-  context.fillText("Ship at rest — proper length ℓ₀", margin, yRest - 40);
-  context.fillText("Same ship flying by — length seen from Earth", margin, yMove - 40);
+  context.fillText("Ship at rest: proper length ℓ₀", margin, yRest - 40);
+  context.fillText("Same ship flying by: length seen from Earth", margin, yMove - 40);
 
   // Rest measuring ticks
   drawRuler(margin, yRest + 34, fullLen, "#6a9be8");
@@ -552,7 +552,7 @@ function renderLengthMode() {
   context.fillStyle = "#e8a35c";
   context.font = (mobile ? 11 : 13) + 'px "Sofia Sans", sans-serif';
   context.fillText(
-    "Raise the speed — only the length along motion shrinks",
+    "Raise the speed: only the length along motion shrinks",
     canvasWidth / 2,
     canvasHeight - 14
   );
@@ -579,7 +579,7 @@ function drawRuler(x, y, len, color) {
 }
 
 function renderDopplerMode() {
-  drawTitle("Relativistic Doppler — why receding light looks redder");
+  drawTitle("Relativistic Doppler: why receding light looks redder");
 
   const shipY = canvasHeight * 0.42;
   const earthX = canvasWidth * 0.86;

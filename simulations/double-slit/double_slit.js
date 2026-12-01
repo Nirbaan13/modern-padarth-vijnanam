@@ -225,7 +225,7 @@
     mythBanner.innerHTML =
       "<strong>Observer check:</strong> " +
       labels[mode] +
-      " &mdash; <em>zero change to D, V, or the pattern.</em> Only the physical slit sensor affects the physics.";
+      ". <em>Zero change to D, V, or the pattern.</em> Only the physical slit sensor affects the physics.";
     mythBanner.classList.remove("is-flash");
     void mythBanner.offsetWidth;
     mythBanner.classList.add("is-flash");
@@ -312,12 +312,12 @@
     const { V } = getDuality();
     const physicsStatus =
       state.slits !== "both"
-        ? "Single slit open — diffraction envelope only"
+        ? "Single slit open: diffraction envelope only"
         : state.coupling === 0
-        ? "No slit sensor — coherent wave interference (V = 1.00)"
+        ? "No slit sensor: coherent wave interference (V = 1.00)"
         : state.coupling >= 0.99
-        ? "Full slit sensor — which-path recorded, interference gone (V = 0.00)"
-        : "Partial slit sensor — partial decoherence (V = " + V.toFixed(2) + ")";
+        ? "Full slit sensor: which-path recorded, interference gone (V = 0.00)"
+        : "Partial slit sensor: partial decoherence (V = " + V.toFixed(2) + ")";
     ctx.fillText(physicsStatus, 12, 19);
 
     ctx.textAlign = "right";

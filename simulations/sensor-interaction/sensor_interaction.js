@@ -1,6 +1,6 @@
 /* How a Quantum Sensor Interferes
-   Mode 1: Probe Photon Microscope (Feynman scattering) — lambda_probe / d
-   Mode 2: Orthogonal State / Polarization Tagging (Durr-Nonn-Rempe) — angle theta
+   Mode 1: Probe Photon Microscope (Feynman scattering), lambda_probe / d
+   Mode 2: Orthogonal State / Polarization Tagging (Durr-Nonn-Rempe), angle theta
 */
 
 (function () {
@@ -79,13 +79,13 @@
 
       if (r < 0.65) {
         narrator.innerHTML =
-          "<strong>Short wavelength (λ = " + r.toFixed(2) + " d):</strong> High-energy blue probe photons pinpoint which slit the electron used — but each collision kicks the electron's phase randomly, washing out the interference stripes.";
+          "<strong>Short wavelength (λ = " + r.toFixed(2) + " d):</strong> High-energy blue probe photons pinpoint which slit the electron used, but each collision kicks the electron's phase randomly and washes out the stripes.";
       } else if (r < 1.35) {
         narrator.innerHTML =
           "<strong>Medium wavelength (λ = " + r.toFixed(2) + " d):</strong> The probe flash partially blurs across both slits. You only get partial which-path knowledge (D = " + D.toFixed(2) + "), so faint interference fringes survive (V = " + V.toFixed(2) + ").";
       } else {
         narrator.innerHTML =
-          "<strong>Long wavelength (λ = " + r.toFixed(2) + " d):</strong> Gentle red photons barely disturb the electron — <em>but their wave is wider than both slits!</em> The detector sees one blurry glow and cannot tell Slit A from Slit B, so crisp interference stripes return.";
+          "<strong>Long wavelength (λ = " + r.toFixed(2) + " d):</strong> Gentle red photons barely disturb the electron, <em>but their wave is wider than both slits!</em> The detector sees one blurry glow and cannot tell Slit A from Slit B, so crisp stripes return.";
       }
     } else {
       const deg = state.tagAngleDeg;
@@ -103,7 +103,7 @@
           "<strong>Angle θ = " + deg + "° (Partial tag):</strong> The two waves are partially tilted relative to each other. Only their aligned component (cos θ = " + V.toFixed(2) + ") can interfere, reducing stripe contrast.";
       } else {
         narrator.innerHTML =
-          "<strong>Angle θ = " + deg + "° (Orthogonal tags, ZERO kick):</strong> Slit A is tagged horizontal (↔) and Slit B vertical (↕). Two perpendicular waves <em>cannot cancel each other</em> — interference vanishes completely with zero mechanical kick!";
+          "<strong>Angle θ = " + deg + "° (Orthogonal tags, ZERO kick):</strong> Slit A is tagged horizontal (↔) and Slit B vertical (↕). Two perpendicular waves <em>cannot cancel each other</em>, so interference vanishes completely even with zero mechanical kick.";
       }
     }
   }

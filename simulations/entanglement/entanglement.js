@@ -1,10 +1,10 @@
 /* Quantum Entanglement & No-Communication Theorem + CHSH Bell Test
    Singlet state |Psi-> = (|ud> - |du>) / sqrt(2)
-   Exact quantum joint probabilities for detector angles a, b:
+   Joint probabilities for detector angles a, b:
      P(+,+) = P(-,-) = sin^2((a - b)/2) / 2
      P(+,-) = P(-,+) = cos^2((a - b)/2) / 2
    Exact correlation: E(a, b) = -cos(a - b)
-   Exact marginal for Bob: P(B = +1) = P(+,+) + P(-,+) = 1/2 (independent of a!)
+   Exact marginal for Bob: P(B = +1) = 1/2 (independent of Alice's angle a)
 */
 
 (function () {
@@ -17,7 +17,6 @@
   const controlsFtl = document.getElementById("controls-ftl");
   const controlsBell = document.getElementById("controls-bell");
 
-  // Mode 1 elements
   const aliceSlider = document.getElementById("alice-angle");
   const aliceOut = document.getElementById("alice-angle-out");
   const bobSlider = document.getElementById("bob-angle");
@@ -31,49 +30,43 @@
   const statBobDown = document.getElementById("stat-bob-down");
   const statCorr = document.getElementById("stat-corr");
 
-  // Mode 2 elements
   const bellTrialsOut = document.getElementById("bell-trials");
   const bellSOut = document.getElementById("bell-s");
   const bellVerdictOut = document.getElementById("bell-verdict");
 
   const state = {
-    mode: "ftl",          // 'ftl' | 'bell'
-    aliceAngle: 0,        // degrees 0..180
-    bobAngle: 0,          // degrees 0..180
+    mode: "ftl",
+    aliceAngle: 0,
+    bobAngle: 0,
     aliceMeasuring: true,
     compareLogs: false,
+    radioAnim: -1, // 0..1 when radio signal is flying from Earth to Mars
     stream: true,
-    // Mode 1 stats
     pairs: 0,
     bobUp: 0,
     bobDown: 0,
+    oppositeCount: 0,
+    measuredBothCount: 0,
     productSum: 0,
-    recentBob: [],        // last 16 outcomes for Bob (+1/-1)
-    recentAlice: [],      // last 16 outcomes for Alice (+1/-1 or null)
-    flying: [],           // active entangled pairs
+    recentPairs: [], // { alice: 1|-1|null, bob: 1|-1 }
+    flying: [],
     emitAccum: 0,
-    // Mode 2 (CHSH Bell test)
-    bellModel: "quantum", // 'quantum' | 'classical'
-    bellCounts: [0, 0, 0, 0],     // for (a1,b1), (a1,b2), (a2,b1), (a2,b2)
+    bellModel: "quantum",
+    bellCounts: [0, 0, 0, 0],
     bellSums: [0, 0, 0, 0],
     width: 900,
-    height: 410,
+    height: 430,
     lastTime: 0,
   };
 
-  // Sample exact quantum singlet measurement for angles aDeg, bDeg
   function sampleQuantumPair(aDeg, bDeg) {
     const rad = ((aDeg - bDeg) * Math.PI) / 180;
     const alice = Math.random() < 0.5 ? 1 : -1;
-    // P(same | alice) = sin^2(rad / 2), P(opposite | alice) = cos^2(rad / 2)
     const pSame = Math.pow(Math.sin(rad / 2), 2);
     const bob = Math.random() < pSame ? alice : -alice;
     return { alice, bob };
   }
 
-  // Optimal local hidden-variable strategy (unit vector lambda on circle)
-  // A(a, lambda) = sign(cos(a - lambda)), B(b, lambda) = -sign(cos(b - lambda))
-  // Gives exact linear sawtooth correlation E_cl(d) = -1 + 2|d|/pi -> CHSH S = 2.00!
   function sampleClassicalPair(aDeg, bDeg) {
     const lam = Math.random() * 2 * Math.PI;
     const aRad = (aDeg * Math.PI) / 180;
@@ -83,22 +76,22 @@
     return { alice, bob };
   }
 
-  function recordFtlOutcome(aliceVal, bobVal) {
+  function recordFtlOutcome(aliceVal, bobVal, aliceWasOn) {
     state.pairs += 1;
     if (bobVal === 1) state.bobUp += 1;
     else state.bobDown += 1;
 
-    if (state.aliceMeasuring) {
+    if (aliceWasOn) {
+      state.measuredBothCount += 1;
       state.productSum += aliceVal * bobVal;
-      state.recentAlice.push(aliceVal);
+      if (aliceVal !== bobVal) state.oppositeCount += 1;
+      state.recentPairs.push({ alice: aliceVal, bob: bobVal });
     } else {
-      state.recentAlice.push(null);
+      state.recentPairs.push({ alice: null, bob: bobVal });
     }
-    state.recentBob.push(bobVal);
 
-    if (state.recentBob.length > 14) {
-      state.recentBob.shift();
-      state.recentAlice.shift();
+    if (state.recentPairs.length > 10) {
+      state.recentPairs.shift();
     }
     updateFtlStats();
   }
@@ -106,7 +99,7 @@
   function firePair(instant) {
     const { alice, bob } = sampleQuantumPair(state.aliceAngle, state.bobAngle);
     if (instant) {
-      recordFtlOutcome(alice, bob);
+      recordFtlOutcome(alice, bob, state.aliceMeasuring);
     } else {
       state.flying.push({
         progress: 0,
@@ -117,6 +110,13 @@
     }
   }
 
+  function formatAliceLabel() {
+    if (!state.aliceMeasuring) return "OFF";
+    if (state.aliceAngle === 0) return '0° ("YES")';
+    if (state.aliceAngle === 90) return '90° ("NO")';
+    return state.aliceAngle + "°";
+  }
+
   function updateFtlStats() {
     statPairs.textContent = state.pairs.toLocaleString();
     const upPct = state.pairs > 0 ? (state.bobUp / state.pairs) * 100 : 50;
@@ -125,50 +125,55 @@
     statBobDown.textContent = downPct.toFixed(1) + "%";
 
     if (!state.compareLogs) {
-      statCorr.textContent = "Hidden (compare logs)";
-      statCorr.style.color = "#8aa3b5";
-    } else if (!state.aliceMeasuring) {
+      statCorr.textContent = "Locked (send radio log)";
+      statCorr.style.color = "#93aab9";
+    } else if (state.measuredBothCount === 0) {
       statCorr.textContent = "Alice didn't measure";
-      statCorr.style.color = "#8aa3b5";
+      statCorr.style.color = "#93aab9";
     } else {
-      const emp = state.pairs > 0 ? state.productSum / state.pairs : 0;
-      const theory = -Math.cos(((state.aliceAngle - state.bobAngle) * Math.PI) / 180);
-      statCorr.textContent = emp.toFixed(2) + " (theory " + theory.toFixed(2) + ")";
+      const emp = state.productSum / state.measuredBothCount;
+      const oppPct = (state.oppositeCount / state.measuredBothCount) * 100;
+      statCorr.textContent = oppPct.toFixed(0) + "% opposite (E = " + emp.toFixed(2) + ")";
       statCorr.style.color = "#3ecfbe";
     }
   }
 
   function updateNarrator() {
     if (state.mode === "ftl") {
-      if (!state.compareLogs) {
+      if (state.radioAnim >= 0 && state.radioAnim < 1) {
         narrator.innerHTML =
-          "<strong>Bob's view on Mars (No-Communication Theorem):</strong> Alice's detector is at " +
-          (state.aliceMeasuring ? state.aliceAngle + "&deg;" : "OFF") +
-          ", yet Bob's local stream stays ~50% &uarr; / ~50% &darr; random noise. No faster-than-light message gets through!";
+          "<strong>Sending Alice's notebook by radio:</strong> Even though the entangled particles arrived immediately, Alice's log still has to travel at light speed (12 minutes to Mars).";
+      } else if (!state.compareLogs) {
+        narrator.innerHTML =
+          "<strong>Bob's view on Mars:</strong> Alice is set to <strong>" +
+          formatAliceLabel() +
+          "</strong>, yet Bob's meter stays glued near 50% Up / 50% Down. Try changing Alice's setting and firing +200 pairs: Bob still sees pure random coin flips!";
       } else {
         const diff = Math.abs(state.aliceAngle - state.bobAngle);
-        const theory = -Math.cos((diff * Math.PI) / 180);
+        const oppTheory = Math.pow(Math.cos((diff * Math.PI) / 360), 2) * 100;
         narrator.innerHTML =
-          "<strong>Logs compared (12 min later at light speed):</strong> Now the hidden quantum correlation appears! At &Delta;&theta; = " +
-          diff + "&deg;, E(a,b) = &minus;cos(" + diff + "&deg;) = " + theory.toFixed(2) +
-          ". Instant correlation, zero faster-than-light signaling.";
+          "<strong>Radio log arrived!</strong> Now you can compare Alice and Bob side by side. At &Delta;&theta; = " +
+          diff +
+          "&deg;, their spins come out opposite <strong>" +
+          oppTheory.toFixed(0) +
+          "%</strong> of the time. The link was real all along, you just needed a normal light-speed signal to see it.";
       }
     } else {
       const total = state.bellCounts.reduce((a, b) => a + b, 0);
       const S = computeBellS();
       if (total === 0) {
         narrator.innerHTML =
-          "<strong>CHSH Bell Test:</strong> Click <em>Run +2,000 Trials</em> to test whether the correlations stay inside the classical local hidden-variable bound (S &le; 2.00) or beat it!";
+          "<strong>CHSH Bell Test:</strong> Pick Quantum Singlet or Classical Pre-Packed Instructions, then click <em>Run +2,000 Trials</em>. Classical hidden recipes can never beat 2.00.";
       } else if (state.bellModel === "quantum") {
         narrator.innerHTML =
-          "<strong>Quantum Singlet |&Psi;&minus;&rang;:</strong> Measured CHSH value <strong>S = " +
+          "<strong>Real Quantum Singlet:</strong> Score <strong>S = " +
           S.toFixed(3) +
-          "</strong> &mdash; clearly violating Bell's classical limit S &le; 2.00 (theoretical max 2&radic;2 &approx; 2.828), just like Aspect (1982) and Hensen et al. (2015)!";
+          "</strong>, breaking right past the classical ceiling of 2.00 (quantum limit 2&radic;2 &approx; 2.828). This matches real lab tests by Aspect (1982) and Hensen et al. (2015).";
       } else {
         narrator.innerHTML =
-          "<strong>Classical Hidden Variables (pre-packed instructions):</strong> Measured <strong>S = " +
+          "<strong>Classical Pre-Packed Instructions:</strong> Score <strong>S = " +
           S.toFixed(3) +
-          "</strong> &mdash; trapped at or below Bell's classical ceiling S &le; 2.00. No local pre-set instructions can reproduce quantum entanglement!";
+          "</strong>. No matter how clever the hidden recipe is, any local pre-set instruction list stays trapped at or below 2.00.";
       }
     }
   }
@@ -182,7 +187,6 @@
   }
 
   function runBellTrials(n) {
-    // CHSH optimal angles: a1=0, a2=90, b1=45, b2=135
     const pairs = [
       [0, 45],
       [0, 135],
@@ -207,13 +211,13 @@
     bellSOut.textContent = total > 0 ? S.toFixed(3) : "0.000";
 
     if (total === 0) {
-      bellVerdictOut.textContent = "Run trials";
-      bellVerdictOut.style.color = "#8aa3b5";
+      bellVerdictOut.textContent = "Click Run Trials";
+      bellVerdictOut.style.color = "#93aab9";
     } else if (S > 2.05) {
-      bellVerdictOut.textContent = "Violates Bell (Quantum!)";
+      bellVerdictOut.textContent = "Beats Bell Limit (Quantum!)";
       bellVerdictOut.style.color = "#3ecfbe";
     } else {
-      bellVerdictOut.textContent = "Obeys S ≤ 2 (Classical)";
+      bellVerdictOut.textContent = "Stuck at S ≤ 2 (Classical)";
       bellVerdictOut.style.color = "#e8a35c";
     }
     updateNarrator();
@@ -223,9 +227,10 @@
     state.pairs = 0;
     state.bobUp = 0;
     state.bobDown = 0;
+    state.oppositeCount = 0;
+    state.measuredBothCount = 0;
     state.productSum = 0;
-    state.recentBob = [];
-    state.recentAlice = [];
+    state.recentPairs = [];
     state.flying = [];
     updateFtlStats();
   }
@@ -246,111 +251,205 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  function drawDetector(cx, cy, angleDeg, color, title, active) {
+  function drawDial(cx, cy, r, angleDeg, color, active) {
     ctx.save();
-    ctx.fillStyle = "rgba(12, 28, 40, 0.88)";
-    ctx.strokeStyle = active ? color : "rgba(138, 163, 181, 0.35)";
-    ctx.lineWidth = 1.8;
+    ctx.fillStyle = "rgba(8, 20, 30, 0.9)";
+    ctx.strokeStyle = active ? color : "rgba(147, 170, 185, 0.35)";
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+    ctx.arc(cx, cy, r, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
     if (active) {
       const rad = (angleDeg * Math.PI) / 180;
-      const dx = Math.sin(rad) * 24;
-      const dy = -Math.cos(rad) * 24;
+      const dx = Math.sin(rad) * (r * 0.68);
+      const dy = -Math.cos(rad) * (r * 0.68);
       ctx.strokeStyle = color;
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.4;
       ctx.beginPath();
       ctx.moveTo(cx - dx, cy - dy);
       ctx.lineTo(cx + dx, cy + dy);
       ctx.stroke();
-
-      // Arrowhead
       ctx.fillStyle = color;
       ctx.beginPath();
-      ctx.arc(cx + dx, cy + dy, 3.5, 0, Math.PI * 2);
+      ctx.arc(cx + dx, cy + dy, 3, 0, Math.PI * 2);
       ctx.fill();
     } else {
-      ctx.fillStyle = "#8aa3b5";
-      ctx.font = '11px "Sofia Sans", sans-serif';
+      ctx.fillStyle = "#93aab9";
+      ctx.font = '600 10px "Plus Jakarta Sans", sans-serif';
       ctx.textAlign = "center";
-      ctx.fillText("OFF", cx, cy + 4);
+      ctx.fillText("OFF", cx, cy + 3.5);
     }
-
-    ctx.fillStyle = "#e7f0f6";
-    ctx.font = '13px "Sofia Sans", sans-serif';
-    ctx.textAlign = "center";
-    ctx.fillText(title, cx, cy - 44);
-    ctx.fillStyle = active ? color : "#8aa3b5";
-    ctx.font = '11.5px "Sofia Sans", sans-serif';
-    ctx.fillText(active ? angleDeg + "°" : "Not measuring", cx, cy + 52);
     ctx.restore();
   }
 
   function drawFtlCanvas(W, H, dt) {
-    const mobile = W < 620;
-    const cy = H * 0.44;
+    const mobile = W < 640;
+    const topY = 18;
+    const labH = 198;
+    const cy = topY + labH * 0.5;
+    const cardW = mobile ? W * 0.32 : W * 0.28;
+    const aliceBoxX = 16;
+    const bobBoxX = W - cardW - 16;
     const srcX = W * 0.5;
-    const aliceX = W * 0.16;
-    const bobX = W * 0.84;
 
     if (state.stream) {
-      state.emitAccum += dt * 4.2;
+      state.emitAccum += dt * 3.8;
       while (state.emitAccum >= 1) {
         state.emitAccum -= 1;
         firePair(false);
       }
     }
 
-    // Track line between Alice, Source, Bob
-    ctx.strokeStyle = "rgba(125, 168, 190, 0.22)";
-    ctx.setLineDash([5, 5]);
-    ctx.lineWidth = 1.4;
+    // Advance radio signal animation when comparing logs
+    if (state.radioAnim >= 0 && state.radioAnim < 1) {
+      state.radioAnim += dt * 0.95;
+      if (state.radioAnim >= 1) {
+        state.radioAnim = 1;
+        state.compareLogs = true;
+        btnCompare.textContent = "Hide Alice's Log (Back to Mars-Only View)";
+        updateFtlStats();
+        updateNarrator();
+      }
+    }
+
+    // Alice Lab Card (Earth)
+    ctx.fillStyle = "rgba(13, 29, 43, 0.85)";
+    ctx.strokeStyle = "rgba(62, 207, 190, 0.32)";
+    ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(aliceX + 36, cy);
-    ctx.lineTo(bobX - 36, cy);
+    ctx.roundRect(aliceBoxX, topY, cardW, labH, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#3ecfbe";
+    ctx.font = (mobile ? "600 11px" : "600 12.5px") + ' "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText("ALICE (EARTH)", aliceBoxX + cardW / 2, topY + 24);
+
+    drawDial(aliceBoxX + cardW / 2, topY + 78, mobile ? 22 : 28, state.aliceAngle, "#3ecfbe", state.aliceMeasuring);
+
+    ctx.fillStyle = "#ecf3f8";
+    ctx.font = (mobile ? "600 11px" : "600 12.5px") + ' "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(formatAliceLabel(), aliceBoxX + cardW / 2, topY + 128);
+
+    ctx.fillStyle = "#93aab9";
+    ctx.font = (mobile ? "10px" : "11px") + ' "Plus Jakarta Sans", sans-serif';
+    ctx.fillText(
+      state.aliceMeasuring ? "Trying to signal Mars" : "Not measuring pairs",
+      aliceBoxX + cardW / 2,
+      topY + 148
+    );
+
+    // Bob Lab Card (Mars) with LIVE 50/50 bar right on the monitor!
+    ctx.fillStyle = "rgba(13, 29, 43, 0.85)";
+    ctx.strokeStyle = "rgba(232, 163, 92, 0.35)";
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.roundRect(bobBoxX, topY, cardW, labH, 12);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#e8a35c";
+    ctx.font = (mobile ? "600 11px" : "600 12.5px") + ' "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = "center";
+    ctx.fillText("BOB (MARS)", bobBoxX + cardW / 2, topY + 24);
+
+    drawDial(bobBoxX + cardW / 2, topY + 74, mobile ? 20 : 25, state.bobAngle, "#e8a35c", true);
+
+    // Bob's Live 50/50 Split Bar
+    const barPad = 14;
+    const barX = bobBoxX + barPad;
+    const barW = cardW - barPad * 2;
+    const barY = topY + 122;
+    const barH = 14;
+    const upFrac = state.pairs > 0 ? state.bobUp / state.pairs : 0.5;
+
+    ctx.fillStyle = "#162d3d";
+    ctx.beginPath();
+    ctx.roundRect(barX, barY, barW, barH, 5);
+    ctx.fill();
+
+    ctx.fillStyle = "#3ecfbe";
+    ctx.beginPath();
+    ctx.roundRect(barX, barY, Math.max(4, barW * upFrac), barH, [5, 0, 0, 5]);
+    ctx.fill();
+
+    ctx.fillStyle = "#e8a35c";
+    ctx.beginPath();
+    ctx.roundRect(barX + barW * upFrac, barY, Math.max(4, barW * (1 - upFrac)), barH, [0, 5, 5, 0]);
+    ctx.fill();
+
+    // 50% center tick
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(barX + barW * 0.5, barY - 2);
+    ctx.lineTo(barX + barW * 0.5, barY + barH + 2);
+    ctx.stroke();
+
+    ctx.font = (mobile ? "600 10px" : "600 11px") + ' "Plus Jakarta Sans", sans-serif';
+    ctx.textAlign = "left";
+    ctx.fillStyle = "#3ecfbe";
+    ctx.fillText("↑ " + (upFrac * 100).toFixed(0) + "%", barX, barY + 29);
+    ctx.textAlign = "right";
+    ctx.fillStyle = "#e8a35c";
+    ctx.fillText("↓ " + ((1 - upFrac) * 100).toFixed(0) + "%", barX + barW, barY + 29);
+
+    ctx.textAlign = "center";
+    ctx.fillStyle = "#93aab9";
+    ctx.font = (mobile ? "10px" : "11px") + ' "Plus Jakarta Sans", sans-serif';
+    ctx.fillText("Always ~50/50 random noise", bobBoxX + cardW / 2, topY + 178);
+
+    // Track between Alice and Bob
+    const trackL = aliceBoxX + cardW;
+    const trackR = bobBoxX;
+    ctx.strokeStyle = "rgba(147, 170, 185, 0.22)";
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(trackL, cy);
+    ctx.lineTo(trackR, cy);
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Entangled source in center
-    const glow = ctx.createRadialGradient(srcX, cy, 2, srcX, cy, 28);
+    // Entangled Source in Center
+    const glow = ctx.createRadialGradient(srcX, cy, 2, srcX, cy, 24);
     glow.addColorStop(0, "rgba(62, 207, 190, 0.85)");
     glow.addColorStop(1, "rgba(62, 207, 190, 0)");
     ctx.fillStyle = glow;
     ctx.beginPath();
-    ctx.arc(srcX, cy, 28, 0, Math.PI * 2);
+    ctx.arc(srcX, cy, 24, 0, Math.PI * 2);
     ctx.fill();
 
-    ctx.fillStyle = "#0b2230";
+    ctx.fillStyle = "#081c28";
     ctx.strokeStyle = "#3ecfbe";
     ctx.lineWidth = 1.6;
     ctx.beginPath();
-    ctx.arc(srcX, cy, 14, 0, Math.PI * 2);
+    ctx.arc(srcX, cy, 12, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = "#8aa3b5";
-    ctx.font = (mobile ? 10.5 : 12) + 'px "Sofia Sans", sans-serif';
+    ctx.fillStyle = "#93aab9";
+    ctx.font = (mobile ? "10px" : "11.5px") + ' "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = "center";
-    ctx.fillText("Entangled Source |Ψ⁻⟩", srcX, cy - 28);
-    ctx.fillText("12 light-minutes apart", srcX, cy + 32);
+    ctx.fillText("Entangled Pair Source", srcX, cy - 22);
+    ctx.fillText("12 light-min apart", srcX, cy + 28);
 
-    // Update & draw flying pairs
+    // Flying entangled particles
     for (let i = state.flying.length - 1; i >= 0; i--) {
       const f = state.flying[i];
-      f.progress += dt * 1.15;
+      f.progress += dt * 1.2;
       if (f.progress >= 1) {
-        recordFtlOutcome(f.alice, f.bob);
+        recordFtlOutcome(f.alice, f.bob, f.aliceActive);
         state.flying.splice(i, 1);
         continue;
       }
-      const ax = srcX - f.progress * (srcX - aliceX - 34);
-      const bx = srcX + f.progress * (bobX - 34 - srcX);
+      const ax = srcX - f.progress * (srcX - trackL);
+      const bx = srcX + f.progress * (trackR - srcX);
 
-      // Subtle entanglement link line
-      ctx.strokeStyle = "rgba(62, 207, 190, " + ((1 - f.progress) * 0.32).toFixed(3) + ")";
+      ctx.strokeStyle = "rgba(62, 207, 190, " + ((1 - f.progress) * 0.3).toFixed(3) + ")";
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(ax, cy);
@@ -359,78 +458,128 @@
 
       ctx.fillStyle = "#3ecfbe";
       ctx.beginPath();
-      ctx.arc(ax, cy, 4.2, 0, Math.PI * 2);
+      ctx.arc(ax, cy, 4, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = "#e8a35c";
       ctx.beginPath();
-      ctx.arc(bx, cy, 4.2, 0, Math.PI * 2);
+      ctx.arc(bx, cy, 4, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    drawDetector(aliceX, cy, state.aliceAngle, "#3ecfbe", "Alice (Earth)", state.aliceMeasuring);
-    drawDetector(bobX, cy, state.bobAngle, "#e8a35c", "Bob (Mars)", true);
+    // Animated Radio Signal flying Earth -> Mars at light speed
+    if (state.radioAnim >= 0 && state.radioAnim < 1) {
+      const rx = trackL + state.radioAnim * (trackR - trackL);
+      const ry = topY + 34;
+      ctx.strokeStyle = "#e8a35c";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(trackL, ry);
+      ctx.lineTo(rx, ry);
+      ctx.stroke();
 
-    // Bottom readout strip: Bob's local stream vs Alice's stream (when compared)
-    const stripY = H - 96;
-    const boxW = W - 36;
-    ctx.fillStyle = "rgba(10, 24, 36, 0.84)";
-    ctx.strokeStyle = "rgba(125, 168, 190, 0.25)";
+      ctx.fillStyle = "#e8a35c";
+      ctx.beginPath();
+      ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = "center";
+      ctx.fillText("Radio log (speed c)", rx, ry - 10);
+    }
+
+    // Bottom Comparison Table (Last 10 Pairs)
+    const tableY = topY + labH + 18;
+    const tableH = H - tableY - 16;
+    const tableW = W - 32;
+
+    ctx.fillStyle = "rgba(10, 24, 36, 0.88)";
+    ctx.strokeStyle = "rgba(132, 174, 198, 0.24)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.roundRect(18, stripY, boxW, 80, 10);
+    ctx.roundRect(16, tableY, tableW, tableH, 12);
     ctx.fill();
     ctx.stroke();
 
+    const labelColW = mobile ? 112 : 165;
+    const colStart = 16 + labelColW;
+    const colStep = (tableW - labelColW - 18) / 10;
+
     ctx.textAlign = "left";
-    ctx.font = (mobile ? 11 : 12.5) + 'px "Sofia Sans", sans-serif';
+    ctx.font = (mobile ? "600 10.5px" : "600 12px") + ' "Plus Jakarta Sans", sans-serif';
     ctx.fillStyle = "#e8a35c";
-    ctx.fillText("Bob's local screen (Mars):", 30, stripY + 28);
+    ctx.fillText("Bob's Mars Log:", 28, tableY + 36);
 
-    // Draw Bob's recent symbols
-    const startSymX = mobile ? 175 : 210;
-    const stepX = Math.min(28, (W - startSymX - 36) / 14);
-    for (let i = 0; i < state.recentBob.length; i++) {
-      const v = state.recentBob[i];
-      ctx.fillStyle = v === 1 ? "#3ecfbe" : "#e8a35c";
-      ctx.font = 'bold 14px "Sofia Sans", sans-serif';
-      ctx.textAlign = "center";
-      ctx.fillText(v === 1 ? "↑" : "↓", startSymX + i * stepX, stripY + 29);
-    }
+    ctx.fillStyle = state.compareLogs ? "#3ecfbe" : "#93aab9";
+    ctx.fillText(state.compareLogs ? "Alice's Earth Log:" : "Alice's Log:", 28, tableY + 72);
 
-    ctx.textAlign = "left";
-    ctx.font = (mobile ? 11 : 12.5) + 'px "Sofia Sans", sans-serif';
-    if (state.compareLogs) {
-      ctx.fillStyle = "#3ecfbe";
-      ctx.fillText("Alice's log (compared):", 30, stripY + 58);
-      for (let i = 0; i < state.recentAlice.length; i++) {
-        const a = state.recentAlice[i];
-        ctx.fillStyle = a === null ? "#8aa3b5" : a === 1 ? "#3ecfbe" : "#e8a35c";
-        ctx.font = 'bold 14px "Sofia Sans", sans-serif';
+    ctx.fillStyle = "#93aab9";
+    ctx.fillText("Comparison:", 28, tableY + 108);
+
+    if (!state.compareLogs) {
+      // Draw Bob's hits
+      for (let i = 0; i < state.recentPairs.length; i++) {
+        const cx = colStart + (i + 0.5) * colStep;
+        const b = state.recentPairs[i].bob;
+        ctx.fillStyle = b === 1 ? "#3ecfbe" : "#e8a35c";
+        ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
         ctx.textAlign = "center";
-        ctx.fillText(a === null ? "·" : a === 1 ? "↑" : "↓", startSymX + i * stepX, stripY + 59);
+        ctx.fillText(b === 1 ? "↑" : "↓", cx, tableY + 37);
       }
-    } else {
-      ctx.fillStyle = "#8aa3b5";
+
+      // Locked overlay for Alice's row
+      ctx.fillStyle = "rgba(22, 45, 61, 0.72)";
+      ctx.beginPath();
+      ctx.roundRect(colStart, tableY + 54, tableW - labelColW - 18, 66, 8);
+      ctx.fill();
+
+      ctx.fillStyle = "#93aab9";
+      ctx.font = (mobile ? "11px" : "12.5px") + ' "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = "center";
       ctx.fillText(
-        "Alice's log is 12 light-minutes away — Bob ONLY sees the 50/50 random stream above.",
-        30,
-        stripY + 58
+        "Hidden on Earth (12 light-min away). Click 'Send Alice's Log by Radio' to compare!",
+        colStart + (tableW - labelColW - 18) / 2,
+        tableY + 91
       );
+    } else {
+      for (let i = 0; i < state.recentPairs.length; i++) {
+        const cx = colStart + (i + 0.5) * colStep;
+        const p = state.recentPairs[i];
+
+        // Bob symbol
+        ctx.fillStyle = p.bob === 1 ? "#3ecfbe" : "#e8a35c";
+        ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
+        ctx.textAlign = "center";
+        ctx.fillText(p.bob === 1 ? "↑" : "↓", cx, tableY + 37);
+
+        // Alice symbol
+        if (p.alice === null) {
+          ctx.fillStyle = "#93aab9";
+          ctx.fillText("off", cx, tableY + 73);
+          ctx.font = '11px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText("-", cx, tableY + 108);
+        } else {
+          ctx.fillStyle = p.alice === 1 ? "#3ecfbe" : "#e8a35c";
+          ctx.fillText(p.alice === 1 ? "↑" : "↓", cx, tableY + 73);
+
+          const opp = p.alice !== p.bob;
+          ctx.fillStyle = opp ? "#3ecfbe" : "#e8a35c";
+          ctx.font = '600 10.5px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText(opp ? "OPP" : "SAME", cx, tableY + 108);
+        }
+      }
     }
   }
 
   function drawBellCanvas(W, H) {
     const mobile = W < 620;
-    // Left half: Correlation curve E(Δθ) — Quantum -cos(Δθ) vs Classical linear bound
     const padL = 52;
     const padT = 44;
     const padB = 46;
     const plotW = W * 0.56 - padL;
     const plotH = H - padT - padB;
 
-    // Axes
-    ctx.strokeStyle = "rgba(125, 168, 190, 0.35)";
+    ctx.strokeStyle = "rgba(132, 174, 198, 0.35)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.moveTo(padL, padT);
@@ -438,9 +587,8 @@
     ctx.lineTo(padL + plotW, padT + plotH);
     ctx.stroke();
 
-    // Zero line
     const zeroY = padT + plotH * 0.5;
-    ctx.strokeStyle = "rgba(125, 168, 190, 0.2)";
+    ctx.strokeStyle = "rgba(132, 174, 198, 0.2)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
     ctx.moveTo(padL, zeroY);
@@ -448,7 +596,7 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Classical linear correlation E_cl(d) = -1 + 2*(d/180)
+    // Classical linear correlation
     ctx.strokeStyle = "#e8a35c";
     ctx.lineWidth = 2;
     ctx.setLineDash([6, 4]);
@@ -458,7 +606,7 @@
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // Quantum correlation E_q(d) = -cos(d)
+    // Quantum correlation -cos(Δθ)
     ctx.strokeStyle = "#3ecfbe";
     ctx.lineWidth = 2.6;
     ctx.beginPath();
@@ -471,7 +619,6 @@
     }
     ctx.stroke();
 
-    // Highlight CHSH angles 45° and 135° where quantum beats classical!
     [45, 135].forEach((deg) => {
       const x = padL + (deg / 180) * plotW;
       const eq = -Math.cos((deg * Math.PI) / 180);
@@ -482,14 +629,13 @@
       ctx.fill();
     });
 
-    // Plot labels
-    ctx.fillStyle = "#e7f0f6";
-    ctx.font = (mobile ? 11 : 13) + 'px "Sofia Sans", sans-serif';
+    ctx.fillStyle = "#ecf3f8";
+    ctx.font = (mobile ? "600 11px" : "600 13px") + ' "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = "left";
     ctx.fillText("Correlation E(Δθ): Quantum vs. Classical", padL, 26);
 
-    ctx.fillStyle = "#8aa3b5";
-    ctx.font = '11px "Sofia Sans", sans-serif';
+    ctx.fillStyle = "#93aab9";
+    ctx.font = '11px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = "right";
     ctx.fillText("+1", padL - 8, padT + 4);
     ctx.fillText("0", padL - 8, zeroY + 4);
@@ -502,30 +648,29 @@
     ctx.fillText("135°", padL + plotW * 0.75, padT + plotH + 18);
     ctx.fillText("180°", padL + plotW, padT + plotH + 18);
 
-    // Legend
     ctx.textAlign = "left";
     ctx.fillStyle = "#3ecfbe";
-    ctx.fillText("— Quantum: −cos(Δθ)", padL + 10, padT + 18);
+    ctx.fillText("Solid: Quantum −cos(Δθ)", padL + 10, padT + 18);
     ctx.fillStyle = "#e8a35c";
-    ctx.fillText("--- Classical hidden variables", padL + 10, padT + 35);
+    ctx.fillText("Dashed: Classical hidden recipe", padL + 10, padT + 35);
 
-    // Right half: Live CHSH Gauge Bar (0 -> 3.0) with Bell wall at 2.00
+    // Right half: Live CHSH Gauge Bar
     const gx = W * 0.63;
     const gw = W * 0.32;
     const gy = padT;
     const gh = plotH;
 
     ctx.fillStyle = "rgba(10, 24, 36, 0.85)";
-    ctx.strokeStyle = "rgba(125, 168, 190, 0.3)";
+    ctx.strokeStyle = "rgba(132, 174, 198, 0.3)";
     ctx.lineWidth = 1;
     ctx.beginPath();
     ctx.roundRect(gx, gy, gw, gh, 10);
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = "#e7f0f6";
+    ctx.fillStyle = "#ecf3f8";
     ctx.textAlign = "center";
-    ctx.font = (mobile ? 11.5 : 13) + 'px "Sofia Sans", sans-serif';
+    ctx.font = (mobile ? "600 11.5px" : "600 13px") + ' "Plus Jakarta Sans", sans-serif';
     ctx.fillText("Live CHSH Score S", gx + gw / 2, 26);
 
     const S = computeBellS();
@@ -535,7 +680,6 @@
     const barBot = gy + gh - 24;
     const barMaxH = gh - 50;
 
-    // Classical Bell Limit line at S = 2.0
     const bellY = barBot - (2.0 / maxS) * barMaxH;
     ctx.strokeStyle = "#e57a73";
     ctx.lineWidth = 1.8;
@@ -547,11 +691,10 @@
     ctx.setLineDash([]);
 
     ctx.fillStyle = "#e57a73";
-    ctx.font = '11px "Sofia Sans", sans-serif';
+    ctx.font = '11px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = "right";
-    ctx.fillText("Bell Limit S = 2.00", gx + gw - 12, bellY - 6);
+    ctx.fillText("Classical Limit S = 2.00", gx + gw - 12, bellY - 6);
 
-    // Quantum Tsirelson bound line at 2*sqrt(2) = 2.828
     const qY = barBot - (2.8284 / maxS) * barMaxH;
     ctx.strokeStyle = "rgba(62, 207, 190, 0.4)";
     ctx.setLineDash([3, 3]);
@@ -563,15 +706,14 @@
     ctx.fillStyle = "#3ecfbe";
     ctx.fillText("Quantum 2√2 ≈ 2.83", gx + gw - 12, qY - 5);
 
-    // Measured S bar
     const barH = Math.min(barMaxH, (S / maxS) * barMaxH);
     ctx.fillStyle = S > 2.02 ? "#3ecfbe" : "#e8a35c";
     ctx.beginPath();
     ctx.roundRect(barX, barBot - barH, barW, barH, [6, 6, 0, 0]);
     ctx.fill();
 
-    ctx.fillStyle = "#e7f0f6";
-    ctx.font = 'bold 15px "Sofia Sans", sans-serif';
+    ctx.fillStyle = "#ecf3f8";
+    ctx.font = 'bold 15px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = "center";
     ctx.fillText("S = " + S.toFixed(2), gx + gw / 2, barBot + 16);
   }
@@ -615,7 +757,7 @@
 
   aliceSlider.addEventListener("input", () => {
     state.aliceAngle = Number(aliceSlider.value);
-    aliceOut.textContent = state.aliceAngle + "°";
+    aliceOut.textContent = formatAliceLabel();
     document.querySelectorAll("[data-alice-preset]").forEach((b) => {
       b.classList.toggle("is-active", Number(b.dataset.alicePreset) === state.aliceAngle);
     });
@@ -627,7 +769,7 @@
     btn.addEventListener("click", () => {
       state.aliceAngle = Number(btn.dataset.alicePreset);
       aliceSlider.value = String(state.aliceAngle);
-      aliceOut.textContent = state.aliceAngle + "°";
+      aliceOut.textContent = formatAliceLabel();
       document.querySelectorAll("[data-alice-preset]").forEach((b) => {
         b.classList.toggle("is-active", b === btn);
       });
@@ -640,6 +782,7 @@
     state.aliceMeasuring = !state.aliceMeasuring;
     btnAliceToggle.textContent = "Alice Measuring: " + (state.aliceMeasuring ? "ON" : "OFF");
     btnAliceToggle.classList.toggle("is-active", state.aliceMeasuring);
+    aliceOut.textContent = formatAliceLabel();
     updateFtlStats();
     updateNarrator();
   });
@@ -680,14 +823,19 @@
   document.getElementById("btn-reset-ftl").addEventListener("click", resetFtl);
 
   btnCompare.addEventListener("click", () => {
-    state.compareLogs = !state.compareLogs;
-    btnCompare.textContent =
-      "Compare Logs (after 12-min light signal): " + (state.compareLogs ? "ON" : "OFF");
-    updateFtlStats();
-    updateNarrator();
+    if (state.compareLogs) {
+      state.compareLogs = false;
+      state.radioAnim = -1;
+      btnCompare.textContent = "Send Alice's Log by Radio (Light Speed)";
+      updateFtlStats();
+      updateNarrator();
+    } else if (state.radioAnim < 0) {
+      state.radioAnim = 0;
+      btnCompare.textContent = "Sending radio signal to Mars...";
+      updateNarrator();
+    }
   });
 
-  // Mode 2 listeners
   document.querySelectorAll("[data-bell-model]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.bellModel = btn.dataset.bellModel;
