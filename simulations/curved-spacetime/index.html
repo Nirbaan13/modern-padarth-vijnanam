@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <title>Gravity Without the Rubber Sheet | Modern Padarth Vijnanam</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Explore Einstein's General Relativity without the rubber-sheet myth: see how gravitational time dilation curves falling objects and bends starlight." />
+  <meta name="keywords" content="general relativity, gravitational time dilation, Schwarzschild metric, gravitational lensing, Eddington, Pound Rebka, rubber sheet myth" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="curved_spacetime.css" />
+  <script type="text/javascript" async
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  <script src="curved_spacetime.js" defer></script>
+</head>
+
+<body>
+  <nav class="top-nav" aria-label="Breadcrumb">
+    <a class="back-link" href="../../index.html">&larr; Modern Padarth Vijnanam</a>
+    <a class="back-link" href="../cosmic-horizon/index.html">Cosmic Horizons Lab &rarr;</a>
+  </nav>
+
+  <header class="site-header">
+    <p class="brand">Modern Padarth Vijnanam</p>
+    <h1>Gravity Without the Rubber Sheet</h1>
+    <p class="lede">
+      You have probably seen gravity explained as a heavy ball denting a stretchy trampoline.
+      The problem? That trick only works because Earth's gravity is already pulling marbles downward!
+      Here is what Einstein's General Relativity actually says: <strong>mass slows down time nearby, and uneven time bends paths.</strong>
+    </p>
+  </header>
+
+  <main>
+    <section class="key-ideas" aria-label="What we are told versus what actually happens">
+      <div class="idea-row">
+        <article class="idea-card">
+          <span class="idea-label is-myth">What We're Usually Told</span>
+          <h3>"A heavy ball dents a rubber sheet and pulls things down"</h3>
+          <p>
+            The trampoline analogy uses downward gravity to explain gravity! It also hides the most important part of
+            Einstein's equations: gravity is mostly about the <strong>curvature of time</strong>, not just bent space.
+          </p>
+        </article>
+        <article class="idea-card">
+          <span class="idea-label is-real">What Actually Happens</span>
+          <h3>Clocks tick slower near mass, steering paths inward</h3>
+          <p>
+            According to the Schwarzschild metric, clocks closer to a star or planet run slower by \(\sqrt{1 - r_s/r}\).
+            Just like a car steering into mud when its right wheels slow down, objects and light curve toward slower time.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab" aria-label="Interactive gravitational time dilation and light bending lab">
+      <div class="mode-bar" role="tablist" aria-label="Choose visualization">
+        <button type="button" class="mode-btn is-active" data-mode="clocks" role="tab" aria-selected="true">
+          1. Slow Clocks &amp; Falling Paths
+        </button>
+        <button type="button" class="mode-btn" data-mode="lensing" role="tab" aria-selected="false">
+          2. Bending Starlight (Eddington 1919)
+        </button>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="gr-canvas" aria-label="General relativity time dilation and lensing visualization"></canvas>
+      </div>
+
+      <div class="live-narrator" id="gr-narrator" role="status" aria-live="polite">
+        <strong>Watch the clocks:</strong> Every tiny clock near the star ticks visibly slower than the outer clocks.
+        Drag the mass slider up and watch the probe's path curve more sharply toward the slow-time zone.
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-card">
+          <div class="control-head">
+            <label for="mass-slider">Central Mass (\(M\))</label>
+            <output id="mass-out" for="mass-slider">1.0x Compact Star</output>
+          </div>
+          <input type="range" id="mass-slider" min="15" max="260" value="100" />
+          <div class="slider-ends">
+            <span>Light (Weak slowdown)</span>
+            <span>Massive (Strong time dilation)</span>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="control-head">
+            <label for="impact-slider" id="second-label">Launch Height / Aim Distance (\(b\))</label>
+            <output id="impact-out" for="impact-slider">Medium</output>
+          </div>
+          <input type="range" id="impact-slider" min="45" max="155" value="95" />
+          <div class="preset-row">
+            <button type="button" class="act-btn is-primary" id="btn-launch-gr">Launch Probe / Wave</button>
+            <button type="button" class="pill-btn is-active" id="btn-toggle-clocks">Clock Grid: ON</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="readouts" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Clock rate at closest approach</span>
+          <span class="stat-value" id="gr-clock-rate">88.5% of deep space</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Schwarzschild radius (\(r_s\))</span>
+          <span class="stat-value" id="gr-rs">24 px (scaled)</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Light deflection \(\Delta\theta = 4GM/c^2b\)</span>
+          <span class="stat-value" id="gr-deflect">18.4&deg;</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn">
+      <h2>What is actually happening?</h2>
+
+      <article>
+        <h3>1. Why clocks near a planet run slower</h3>
+        <p>
+          In General Relativity, mass changes the geometry of spacetime around it. Outside a spherical mass \(M\),
+          a clock sitting at radius \(r\) ticks slower than a clock far away in empty space by the Schwarzschild factor:
+          $$ \frac{\Delta \tau}{\Delta t} = \sqrt{1 - \frac{r_s}{r}}, \qquad r_s = \frac{2GM}{c^2} $$
+          This is not a guess. In 1960, Robert Pound and Glen Rebka measured this exact clock shift over just 22.5 meters of height
+          inside a Harvard physics tower. Today, GPS satellites orbiting Earth have to adjust their atomic clocks by
+          <strong>+45 microseconds per day</strong> because time ticks faster up in orbit than down on the ground.
+        </p>
+      </article>
+
+      <article>
+        <h3>2. How uneven time bends starlight (and makes apples fall)</h3>
+        <p>
+          Switch to <strong>Tab 2 (Bending Starlight)</strong> above. Picture a wide light wavefront flying past a star.
+          The bottom edge of the wave passes closer to the star, where time runs slower and space is stretched, so it advances slightly slower
+          than the top edge. That difference tilts the entire wavefront inward toward the star, bending the ray by:
+          $$ \Delta\theta = \frac{4GM}{c^2 b} $$
+          During the 1919 solar eclipse, Arthur Eddington photographed stars near the Sun and saw them shifted by 1.75 arcseconds,
+          matching Einstein's formula (which is twice what Newtonian gravity alone predicts!).
+        </p>
+      </article>
+    </section>
+
+    <section class="sources">
+      <h2>Peer-reviewed sources &amp; experiments</h2>
+      <ul>
+        <li>
+          <strong>A. Einstein (1915):</strong>
+          <em>"Die Feldgleichungen der Gravitation"</em> (The Field Equations of Gravitation), Sitzungsberichte der Preussischen Akademie der Wissenschaften, 844-847.
+        </li>
+        <li>
+          <strong>F. W. Dyson, A. S. Eddington, and C. Davidson (1920):</strong>
+          <em>"A Determination of the Deflection of Light by the Sun's Gravitational Field, from Observations Made at the Total Eclipse of May 29, 1919,"</em> Philosophical Transactions of the Royal Society A 220, 291-333.
+        </li>
+        <li>
+          <strong>R. V. Pound and G. A. Rebka, Jr. (1960):</strong>
+          <em>"Apparent Weight of Photons,"</em> Physical Review Letters 4, 337-341 (first laboratory measurement of gravitational redshift and time dilation).
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Gravity Without the Rubber Sheet &middot; <a href="../../index.html">Modern Padarth Vijnanam</a></p>
+  </footer>
+</body>
+</html>
