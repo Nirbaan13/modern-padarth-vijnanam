@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <title>Double-Slit Experiment: Sensor vs. Myth | Modern Padarth Vijnanam</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="An interactive quantum mechanics simulation of the double-slit experiment showing how physical which-path sensor interaction — not human consciousness — destroys interference." />
+  <meta name="keywords" content="double slit experiment, quantum mechanics, decoherence, which-path detector, observer effect myth, physics simulation" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="double_slit.css" />
+  <script type="text/javascript" async
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  <script src="double_slit.js" defer></script>
+</head>
+
+<body>
+  <nav class="top-nav" aria-label="Breadcrumb">
+    <a class="back-link" href="../../index.html">&larr; Modern Padarth Vijnanam</a>
+  </nav>
+
+  <header class="site-header">
+    <p class="brand">Modern Padarth Vijnanam</p>
+    <h1>Double-Slit Experiment</h1>
+    <p class="lede">
+      A popular myth claims light "knows" when a human is watching and switches from a wave to a particle.
+      In reality, human eyes have nothing to do with it — only a <strong>physical sensor interacting at the slits</strong>
+      destroys the interference pattern.
+    </p>
+  </header>
+
+  <main>
+    <section class="key-ideas" aria-label="Myth versus physics">
+      <div class="idea-row">
+        <article class="idea-card">
+          <span class="idea-label is-myth">The Myth</span>
+          <h3>"Consciousness collapses the wave"</h3>
+          <p>
+            Pop science often implies that a human mind looking at the experiment — live or on a computer screen —
+            forces photons or electrons to behave like particles.
+          </p>
+        </article>
+        <article class="idea-card">
+          <span class="idea-label is-real">The Physics</span>
+          <h3>Physical sensor interaction (decoherence)</h3>
+          <p>
+            Interference vanishes only when a physical detector at the slits couples to the particle and records
+            which path it took — even if the lab is empty and no human ever reads the data.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab" aria-label="Interactive double-slit laboratory">
+      <div class="lab-intro">
+        <h2>Test it yourself</h2>
+        <p>
+          Fire individual quanta one at a time or in a beam. Slide the <strong>Physical Slit Sensor</strong>
+          from 0% to 100% to watch interference fringes wash out — then toggle <strong>Who is watching</strong>
+          to see that human observation changes nothing.
+        </p>
+      </div>
+
+      <div class="canvas-wrap">
+        <canvas id="ds-canvas" aria-label="Interactive double-slit experiment visualization"></canvas>
+      </div>
+
+      <div class="myth-banner" id="myth-banner" role="status" aria-live="polite">
+        <strong>Observer check:</strong> Human watching live &mdash; switching who watches never alters \(D\) or \(V\). Only the physical slit sensor does.
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-card">
+          <div class="control-head">
+            <label for="sensor-slider">Physical Slit Sensor Coupling</label>
+            <output id="sensor-display" for="sensor-slider">0% (Off)</output>
+          </div>
+          <input
+            type="range"
+            id="sensor-slider"
+            min="0"
+            max="100"
+            value="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          />
+          <div class="slider-ends">
+            <span>0% &middot; No interaction</span>
+            <span>100% &middot; Full which-path</span>
+          </div>
+          <div class="preset-row" role="group" aria-label="Sensor presets">
+            <button type="button" class="pill-btn is-active" data-sensor="0">Off (0%)</button>
+            <button type="button" class="pill-btn" data-sensor="70">Partial (70%)</button>
+            <button type="button" class="pill-btn" data-sensor="100">Full (100%)</button>
+          </div>
+        </div>
+
+        <div class="control-card">
+          <div class="control-head">
+            <span class="control-title">Who is looking? (Myth test)</span>
+            <span class="control-sub">Zero physical effect</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Human observer setting">
+            <button type="button" class="seg-btn is-active" data-observer="human">Human eyes</button>
+            <button type="button" class="seg-btn" data-observer="computer">Computer log</button>
+            <button type="button" class="seg-btn" data-observer="nobody">Empty room</button>
+          </div>
+
+          <div class="control-head" style="margin-top: 1rem;">
+            <span class="control-title">Open Slits</span>
+            <span class="control-sub">Compare \(P_{12}\) vs \(P_1, P_2\)</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Slit configuration">
+            <button type="button" class="seg-btn is-active" data-slits="both">Both slits</button>
+            <button type="button" class="seg-btn" data-slits="A">Only Slit A</button>
+            <button type="button" class="seg-btn" data-slits="B">Only Slit B</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="segmented" role="group" aria-label="Emission rate">
+          <button type="button" class="seg-btn" data-rate="single">Single quantum</button>
+          <button type="button" class="seg-btn is-active" data-rate="stream">Stream</button>
+          <button type="button" class="seg-btn" data-rate="fast">Fast beam</button>
+        </div>
+        <div class="action-buttons">
+          <button type="button" class="act-btn is-primary" id="btn-fire-one">Fire 1</button>
+          <button type="button" class="act-btn" id="btn-burst">Fire +500</button>
+          <button type="button" class="act-btn is-ghost" id="btn-clear">Clear screen</button>
+        </div>
+      </div>
+
+      <div class="readouts" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Hits recorded</span>
+          <span class="stat-value" id="hits-out">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Path distinguishability \(D\)</span>
+          <span class="stat-value" id="dist-out">0.00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Fringe visibility \(V\)</span>
+          <span class="stat-value" id="vis-out">1.00</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Complementarity \(V^2 + D^2\)</span>
+          <span class="stat-value" id="dual-out">1.00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn">
+      <h2>What is actually happening</h2>
+
+      <article>
+        <h3>1. Every arrival is a single dot — interference is statistical</h3>
+        <p>
+          Even when photons or electrons are fired <em>one at a time</em> with empty space between them,
+          each quantum registers at one localized spot on the back screen. Yet after hundreds or thousands of hits,
+          those dots trace out bright and dark interference fringes:
+          \( P_{12}(y) = |\psi_A(y) + \psi_B(y)|^2 \neq P_A(y) + P_B(y) \).
+        </p>
+      </article>
+
+      <article>
+        <h3>2. Why the slit sensor destroys interference</h3>
+        <p>
+          Placing a physical which-path detector at the slits couples the particle's path to the detector's quantum state.
+          When the two paths leave distinguishable physical records in the detector, the cross-term responsible for interference
+          is suppressed by the visibility factor \(V\):
+          $$ P(y) = P_A(y) + P_B(y) + 2\,V\sqrt{P_A(y)P_B(y)}\cos\Delta\phi(y) $$
+          In quantum mechanics, fringe visibility \(V\) and path distinguishability \(D\) obey the
+          Englert–Greenberger–Yasin duality relation \( V^2 + D^2 \le 1 \). At \(D = 1\) (100% sensor coupling),
+          \(V\) must drop to \(0\), leaving the classical sum \(P_A + P_B\).
+        </p>
+      </article>
+
+      <article>
+        <h3>3. Why human eyes &amp; computer screens don't matter</h3>
+        <p>
+          In physics, "observation" means a <strong>physical interaction</strong> that transfers information into another
+          physical system (a detector, a photon field, or the environment) — never human awareness.
+          A which-path sensor destroys interference even if the room is completely empty and the saved data file is deleted unread.
+          Conversely, staring at the back screen with your own eyes never destroys interference if no detector interacted at the slits.
+        </p>
+      </article>
+    </section>
+
+    <section class="sources">
+      <h2>Experimental sources</h2>
+      <ul>
+        <li>
+          <strong>R. Bach, D. Pope, S.-H. Liou, and H. Batelaan (2013)</strong> —
+          <em>"Controlled double-slit electron diffraction,"</em> New Journal of Physics 15, 033018.
+          Demonstrated Feynman's full thought experiment by opening/closing individual slits and recording single-electron buildup of \(P_1\), \(P_2\), and \(P_{12}\).
+        </li>
+        <li>
+          <strong>S. D&uuml;rr, T. Nonn, and G. Rempe (1998)</strong> —
+          <em>"Origin of quantum-mechanical complementarity probed by a 'which-way' experiment in an atom interferometer,"</em> Nature 395, 33&ndash;37.
+          Showed that interference disappears due to physical correlation (entanglement) between the particle and the which-way detector — even when momentum recoil is negligible and no human reads the marker.
+        </li>
+        <li>
+          <strong>E. Buks, R. Schuster, M. Heiblum, D. Mahalu, and V. Umansky (1998)</strong> —
+          <em>"Dephasing in electron interference by a 'which-path' detector,"</em> Nature 391, 871&ndash;874.
+          Demonstrated tunable dephasing by continuously varying the coupling strength of a physical which-path detector.
+        </li>
+        <li>
+          <strong>A. Tonomura, J. Endo, T. Matsuda, T. Kawasaki, and H. Ezawa (1989)</strong> —
+          <em>"Demonstration of single-electron buildup of an interference pattern,"</em> American Journal of Physics 57, 117&ndash;120.
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Double-Slit Experiment &middot; <a href="../../index.html">Modern Padarth Vijnanam</a></p>
+  </footer>
+</body>
+</html>

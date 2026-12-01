@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <title>Special Relativity | Modern Padarth Vijnanam</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="An interactive visualization of Einstein's special theory of relativity: light clocks, time dilation, length contraction, and the relativistic Doppler effect." />
+  <meta name="keywords" content="special relativity, Einstein, time dilation, length contraction, light clock, physics simulation" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="relativity.css" />
+  <script type="text/javascript" async
+    src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/MathJax.js?config=TeX-MML-AM_CHTML">
+  </script>
+  <script src="special_relativity.js" defer></script>
+</head>
+
+<body>
+  <nav class="top-nav" aria-label="Breadcrumb">
+    <a class="back-link" href="../../index.html">&larr; Modern Padarth Vijnanam</a>
+  </nav>
+
+  <header class="site-header">
+    <p class="brand">Modern Padarth Vijnanam</p>
+    <h1>Special Relativity</h1>
+    <p class="lede">
+      Einstein's special theory of relativity says space and time are linked.
+      If you move fast enough — close to the speed of light — clocks tick slower,
+      lengths shrink in the direction of motion, and light changes color.
+    </p>
+  </header>
+
+  <main>
+    <section class="postulates" aria-label="The two postulates">
+      <h2>Two simple rules. Everything else follows.</h2>
+      <div class="postulate-row">
+        <article>
+          <span class="num">1</span>
+          <h3>Same laws everywhere</h3>
+          <p>The laws of physics are the same for anyone moving at a constant speed in a straight line — no experiment can tell you that you are “really moving.”</p>
+        </article>
+        <article>
+          <span class="num">2</span>
+          <h3>Light speed is fixed</h3>
+          <p>Light in empty space always travels at <em>c</em> ≈ 300,000 km/s, no matter how fast you or the source are moving. That single fact forces time and length to change.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="lab" aria-label="Interactive demonstration">
+      <div class="lab-intro">
+        <h2>Watch it happen</h2>
+        <p>
+          Drag the speed slider. The left clock sits still on Earth.
+          The right clock rides a spaceship. Both light clocks bounce a pulse of light
+          between mirrors — but because light’s speed is fixed, the moving clock’s pulse
+          takes a longer zigzag path, so that clock ticks slower.
+        </p>
+      </div>
+
+      <div class="mode-bar" role="tablist" aria-label="Choose what to explore">
+        <button type="button" class="mode-btn is-active" data-mode="lightclock" role="tab" aria-selected="true" onclick="setMode('lightclock')">Light clock</button>
+        <button type="button" class="mode-btn" data-mode="length" role="tab" aria-selected="false" onclick="setMode('length')">Length shrinks</button>
+        <button type="button" class="mode-btn" data-mode="doppler" role="tab" aria-selected="false" onclick="setMode('doppler')">Light shifts color</button>
+      </div>
+
+      <p id="mode-hint" class="mode-hint">
+        A light clock times each “tick” by how long a light pulse takes to bounce.
+        Same light speed + longer path = slower ticks for the moving clock.
+      </p>
+
+      <canvas id="sr-canvas" aria-label="Special relativity visualization"></canvas>
+
+      <div class="controls">
+        <div class="speed-block">
+          <div class="speed-labels">
+            <label for="speed-slider">Spaceship speed</label>
+            <output id="speed-display" for="speed-slider">70.0% of <em>c</em></output>
+          </div>
+          <input type="range" min="0" max="990" value="700" id="speed-slider"
+            aria-valuemin="0" aria-valuemax="99" aria-valuenow="70"
+            oninput="updateParams('speed-slide')" />
+          <div class="speed-ends"><span>0%</span><span>near <em>c</em></span></div>
+        </div>
+
+        <div class="type-block">
+          <label for="speed-input">Or type % of <em>c</em></label>
+          <input type="number" max="99" min="0" step="0.1" id="speed-input" value="70.0"
+            oninput="updateParams('speed-typed')" />
+        </div>
+      </div>
+
+      <div class="readouts" aria-live="polite">
+        <div class="stat">
+          <span class="stat-label">Lorentz factor γ</span>
+          <span class="stat-value" id="gamma-out">1.4003</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">1 s on the ship equals</span>
+          <span class="stat-value" id="time-out">1.40 s on Earth</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Ship length looks</span>
+          <span class="stat-value" id="length-out">71% as long</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Received light frequency</span>
+          <span class="stat-value" id="doppler-out">42% of transmitted</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="learn">
+      <h2>What you just saw</h2>
+
+      <article id="explain-time">
+        <h3>Time dilation</h3>
+        <p>
+          From Earth’s point of view, light on the moving ship travels a longer diagonal path.
+          Light still moves at <em>c</em>, so each bounce takes more Earth-time. The ship’s clock
+          therefore runs slow: \( t = \gamma \, t_0 \), where
+          \( \gamma = \dfrac{1}{\sqrt{1 - v^2/c^2}} \).
+        </p>
+        <p class="formula-note">If one second passes on the ship (\(t_0\)), more than one second passes on Earth (\(t\)).</p>
+      </article>
+
+      <article id="explain-length">
+        <h3>Length contraction</h3>
+        <p>
+          Lengths measured along the direction of motion shrink for a moving object:
+          \( \ell = \ell_0 / \gamma = \ell_0 \sqrt{1 - v^2/c^2} \).
+          Height and width stay the same — only the length in the direction of travel contracts.
+        </p>
+      </article>
+
+      <article id="explain-doppler">
+        <h3>Relativistic Doppler effect</h3>
+        <p>
+          If the ship recedes while transmitting light of frequency \(f_0\), Earth receives a lower frequency
+          \( f = f_0 \sqrt{\dfrac{1 - v/c}{1 + v/c}} \) — a redshift. Approach would blueshift the light instead.
+        </p>
+      </article>
+    </section>
+
+    <section class="notes">
+      <h2>Honest footnotes</h2>
+      <ul>
+        <li>A real Earth satellite is far too slow for these effects to look dramatic; think of a spaceship racing away near light speed.</li>
+        <li>Gravity is ignored here. Gravity warping spacetime is general relativity — a different (and deeper) theory.</li>
+        <li>Nothing with mass can reach or exceed <em>c</em>. As \(v \to c\), \(\gamma\) grows without bound.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Special Relativity &middot; <a href="../../index.html" style="color:var(--teal);text-decoration:none;">Modern Padarth Vijnanam</a></p>
+  </footer>
+</body>
+</html>

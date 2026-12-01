@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modern Padarth Vijnanam — Interactive Physics Visualizations</title>
+  <meta name="description" content="Interactive, experiment-grounded visualizations of modern physics — special relativity, quantum mechanics, and the double-slit experiment." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Sofia+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/site.css" />
+</head>
+<body>
+  <header class="hero">
+    <p class="eyebrow" lang="sa">पदार्थ विज्ञानम्</p>
+    <h1>Modern Padarth Vijnanam</h1>
+    <p class="lede">
+      Interactive visualizations of modern physics, grounded in real experiments.
+      Explore how space, time, and quantum systems actually behave — without the pop-science myths.
+    </p>
+  </header>
+
+  <main>
+    <section class="catalog" aria-label="Interactive simulations">
+      <div class="section-head">
+        <h2>Interactive Labs</h2>
+        <p>Every simulation runs live in your browser with real equations and adjustable parameters.</p>
+      </div>
+
+      <div class="sim-grid">
+        <a class="sim-card" href="simulations/double-slit/index.html">
+          <div class="sim-preview" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="150" fill="#06121b" />
+              <!-- Emitter -->
+              <circle cx="34" cy="75" r="7" fill="#3ecfbe" />
+              <circle cx="34" cy="75" r="14" stroke="#3ecfbe" stroke-opacity="0.3" stroke-width="1.5" />
+              <!-- Barrier with two slits -->
+              <rect x="128" y="10" width="6" height="44" rx="2" fill="#325064" />
+              <rect x="128" y="66" width="6" height="18" rx="2" fill="#325064" />
+              <rect x="128" y="96" width="6" height="44" rx="2" fill="#325064" />
+              <!-- Wave ripples from slits -->
+              <path d="M138 60 A26 26 0 0 1 138 88" stroke="#3ecfbe" stroke-opacity="0.35" stroke-width="1.4" />
+              <path d="M144 46 A48 48 0 0 1 144 102" stroke="#3ecfbe" stroke-opacity="0.28" stroke-width="1.4" />
+              <path d="M152 30 A72 72 0 0 1 152 118" stroke="#3ecfbe" stroke-opacity="0.22" stroke-width="1.4" />
+              <path d="M164 16 A98 98 0 0 1 164 134" stroke="#3ecfbe" stroke-opacity="0.16" stroke-width="1.4" />
+              <!-- Sensor accent -->
+              <circle cx="144" cy="60" r="3" fill="#e8a35c" />
+              <circle cx="144" cy="90" r="3" fill="#e8a35c" />
+              <!-- Interference curve on right -->
+              <rect x="278" y="12" width="3" height="126" fill="#2c495d" />
+              <path d="M286 18 C292 22, 292 28, 286 32 C302 38, 302 48, 286 54 C332 64, 332 86, 286 96 C302 102, 302 112, 286 118 C292 122, 292 128, 286 132" stroke="#3ecfbe" stroke-width="2" fill="rgba(62,207,190,0.12)" />
+              <!-- Sample dots on screen -->
+              <circle cx="279" cy="75" r="2.2" fill="#e7f0f6" />
+              <circle cx="279" cy="71" r="1.8" fill="#3ecfbe" />
+              <circle cx="279" cy="79" r="1.8" fill="#3ecfbe" />
+              <circle cx="279" cy="43" r="1.7" fill="#3ecfbe" />
+              <circle cx="279" cy="107" r="1.7" fill="#3ecfbe" />
+            </svg>
+          </div>
+          <div class="sim-body">
+            <span class="sim-tag">Quantum Mechanics</span>
+            <h3>Double-Slit Experiment: Sensor vs. Myth</h3>
+            <p>
+              Challenge the "human consciousness" myth. Dial a physical which-path sensor from 0% to 100%,
+              toggle whether a human is watching, and watch interference obey <em>V</em><sup>2</sup> + <em>D</em><sup>2</sup> &le; 1.
+            </p>
+            <span class="sim-cta">Launch simulation &rarr;</span>
+          </div>
+        </a>
+
+        <a class="sim-card" href="simulations/special-relativity/index.html">
+          <div class="sim-preview" aria-hidden="true">
+            <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="360" height="150" fill="#06121b" />
+              <!-- Earth light clock -->
+              <line x1="74" y1="36" x2="118" y2="36" stroke="#6a9be8" stroke-width="3" stroke-linecap="round" />
+              <line x1="74" y1="114" x2="118" y2="114" stroke="#6a9be8" stroke-width="3" stroke-linecap="round" />
+              <line x1="96" y1="39" x2="96" y2="111" stroke="#e8a35c" stroke-width="2" stroke-dasharray="4 4" />
+              <circle cx="96" cy="75" r="4.5" fill="#e8a35c" />
+              <!-- Moving light clock zigzag -->
+              <line x1="184" y1="36" x2="224" y2="36" stroke="#3ecfbe" stroke-width="3" stroke-linecap="round" />
+              <line x1="184" y1="114" x2="224" y2="114" stroke="#3ecfbe" stroke-width="3" stroke-linecap="round" />
+              <line x1="256" y1="36" x2="296" y2="36" stroke="#3ecfbe" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+              <line x1="256" y1="114" x2="296" y2="114" stroke="#3ecfbe" stroke-opacity="0.45" stroke-width="3" stroke-linecap="round" />
+              <polyline points="204,111 240,39 276,111" stroke="#e8a35c" stroke-width="2" fill="none" />
+              <circle cx="240" cy="39" r="4.5" fill="#e8a35c" />
+            </svg>
+          </div>
+          <div class="sim-body">
+            <span class="sim-tag">Relativity</span>
+            <h3>Special Relativity</h3>
+            <p>
+              Drag a spaceship up to 99% of light speed and see Einstein's light clock tick slower,
+              lengths contract along motion, and light shift color via the relativistic Doppler effect.
+            </p>
+            <span class="sim-cta">Launch simulation &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="principles" aria-label="Approach">
+      <div class="principle-grid">
+        <article>
+          <h3>Real physics, not cartoons</h3>
+          <p>
+            Every curve and particle hit is computed directly from the underlying equations — Lorentz
+            factors, Fraunhofer diffraction, and quantum complementarity.
+          </p>
+        </article>
+        <article>
+          <h3>Test myths interactively</h3>
+          <p>
+            Instead of taking textbook slogans on faith, toggle the variables yourself and see which
+            physical interactions actually change the outcome.
+          </p>
+        </article>
+        <article>
+          <h3>Grounded in experiments</h3>
+          <p>
+            Each visualization cites the peer-reviewed laboratory experiments behind it so you can
+            trace every claim back to real measurements.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Modern Padarth Vijnanam &middot; Interactive Physics Observatory</p>
+  </footer>
+</body>
+</html>
